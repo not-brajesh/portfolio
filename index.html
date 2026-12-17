@@ -1,108 +1,175 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Brajesh Kumar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070707" />
+    <meta name="color-scheme" content="only light" />
+    <title>Brajesh Kumar — Folio</title>
     <meta name="description"
         content="Brajesh Kumar — AI & Data Science student in Pune, 3x hackathon winner, and SAEINDIA member building real-world AI systems." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="./style.css" />
     <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
       }
     }
   </script>
 </head>
 
 <body>
-    <canvas id="webgl" aria-hidden="true"></canvas>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="scroll-progress" id="progress"></div>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="pre-row mono">
+            <span>BRAJESH KUMAR</span>
+            <span>FOLIO</span>
+        </div>
+        <div class="pre-mid">
+            <div class="pre-count" id="preCount">00</div>
+            <div class="pre-line"><span id="preBar"></span></div>
+        </div>
+        <div class="pre-row mono">
+            <span>PUNE, INDIA</span>
+            <span>REAL-WORLD AI</span>
+        </div>
+    </div>
 
-    <header class="nav">
-        <a href="#hero" class="brand">BRAJESH<span class="dot">.</span></a>
-        <nav class="nav-links" aria-label="Primary">
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </nav>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <!-- Full-bleed WebGL Stage -->
+    <canvas id="webgl" aria-hidden="true"></canvas>
+    <div class="stage-scrim" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Top Minimal Bar -->
+    <header class="top-bar mono">
+        <span class="top-brand">BRAJESH KUMAR<span class="accent">.</span></span>
+        <div class="top-meta">
+            <span id="liveClock">IST --:--</span>
+            <span class="sep">/</span>
+            <span id="chapterCounter">01 — 05</span>
+        </div>
     </header>
 
-    <main>
-        <section id="hero" class="section hero">
-            <div class="hero-copy">
-                <p class="eyebrow">PUNE, INDIA</p>
-                <h1>Brajesh<br />Kumar<span class="accent">.</span></h1>
-                <p class="lead">
-                    Building real-world AI systems that solve real-world problems.
-                    AI &amp; Data Science student, 3x hackathon winner, and SAEINDIA member.
-                </p>
-                <div class="cta-row">
-                    <a href="#about" class="btn btn-primary">Who I Am</a>
-                    <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
-                        class="btn btn-ghost">GitHub</a>
-                </div>
+    <!-- Center Vertical Scroll Dial -->
+    <main class="dial-stage" id="dialStage" aria-label="Profile chapters">
+        <div class="dial-viewport">
+            <div class="dial-center-mark" aria-hidden="true"></div>
+            <div class="ruler-window" aria-hidden="true">
+                <div class="ruler-track" id="rulerTrack"></div>
             </div>
-            <div class="scroll-cue">SCROLL</div>
-        </section>
+            <div class="dial-items" id="dialItems"></div>
+        </div>
+        <div class="dial-hint mono" id="dialHint">SCROLL OR CLICK ACTIVE CHAPTER</div>
+    </main>
 
-        <section id="about" class="section about">
-            <div class="about-layout">
-                <div class="about-spacer" aria-hidden="true"></div>
-                <div class="about-copy">
-                    <p class="eyebrow reveal">ABOUT ME</p>
-                    <h2 class="reveal">Obsessed with systems that actually work<span class="accent">.</span></h2>
-                    <p class="bio reveal">
-                        I study B.Tech in Artificial Intelligence and Data Science at Ajeenkya D. Y. Patil University,
-                        Pune,
-                        and previously worked as an AI-ML intern at Armedu. Most of my time goes into Python, C++,
-                        TypeScript, computer vision, and local-first software built under real constraints.
+    <!-- Chapter Detail Sheet -->
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <aside class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-head">
+            <span class="sheet-tag mono" id="sheetTag"></span>
+            <button type="button" class="icon-close mono" id="sheetClose" aria-label="Close details">ESC /
+                CLOSE</button>
+        </div>
+        <h2 class="sheet-title" id="sheetTitle"></h2>
+        <p class="sheet-body" id="sheetBody"></p>
+        <div class="sheet-metrics" id="sheetMetrics"></div>
+        <div class="sheet-actions" id="sheetActions"></div>
+    </aside>
+
+    <!-- 9-Dot Full Profile Overlay -->
+    <section class="menu-overlay" id="menuOverlay" aria-hidden="true">
+        <div class="menu-inner">
+            <div class="menu-top mono">
+                <span>OVERVIEW / BRAJESH KUMAR</span>
+                <button type="button" class="icon-close mono" id="menuClose">CLOSE</button>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-bio">
+                    <p class="menu-kicker mono">PUNE, INDIA</p>
+                    <h2>Building real-world AI systems that solve real-world problems<span class="accent">.</span></h2>
+                    <p class="menu-copy">
+                        B.Tech Artificial Intelligence &amp; Data Science student at Ajeenkya D. Y. Patil University,
+                        Pune.
+                        Former AI-ML intern at Armedu, 3x hackathon winner, and active member across SAEINDIA,
+                        Google Developer Groups, and the NVIDIA 6G Developer Program.
                     </p>
-
-                    <div class="facts reveal">
-                        <div class="fact">
-                            <span class="fact-num">99.10</span>
-                            <span class="fact-label">JEE Mains percentile in April 2025, up from 81 in January</span>
-                        </div>
-                        <div class="fact">
-                            <span class="fact-num">8.5</span>
-                            <span class="fact-label">CGPA through second semester</span>
-                        </div>
-                        <div class="fact">
-                            <span class="fact-num">3x</span>
-                            <span class="fact-label">Hackathon winner</span>
-                        </div>
-                        <div class="fact">
-                            <span class="fact-num">Active</span>
-                            <span class="fact-label">SAEINDIA, GDG, and NVIDIA 6G Developer Program</span>
-                        </div>
+                    <div class="menu-cta">
+                        <button type="button" class="pill-btn primary" id="copyEmailMenu">
+                            <span>kbrajesh5688@gmail.com</span>
+                            <span class="copy-badge mono" id="copyStateMenu">COPY</span>
+                        </button>
+                        <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
+                            class="pill-btn ghost">GitHub ↗</a>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <section id="contact" class="section contact">
-            <div class="contact-inner reveal">
-                <p class="eyebrow">SAY HELLO</p>
-                <h2>Let's connect<span class="accent">.</span></h2>
-                <p class="lead center">Open to AI/ML engineering conversations, internships, and open-source
-                    collaboration.</p>
-                <div class="cta-row center">
-                    <a href="mailto:kbrajesh5688@gmail.com" class="btn btn-primary">kbrajesh5688@gmail.com</a>
-                    <a href="tel:+919576569747" class="btn btn-ghost">+91 95765 69747</a>
-                    <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
-                        class="btn btn-ghost">GitHub</a>
+                <div class="menu-index">
+                    <p class="menu-kicker mono">INDEX</p>
+                    <ul class="menu-list" id="menuList"></ul>
                 </div>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
+
+    <!-- Bottom Floating Glass Dock -->
+    <nav class="dock" aria-label="Controls">
+        <button type="button" class="dock-menu" id="dockMenuBtn" aria-expanded="false">
+            <svg class="grid-icon" width="15" height="15" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="2.8" height="2.8" rx="0.7" />
+                <rect x="6.1" y="0.5" width="2.8" height="2.8" rx="0.7" />
+                <rect x="11.7" y="0.5" width="2.8" height="2.8" rx="0.7" />
+                <rect x="0.5" y="6.1" width="2.8" height="2.8" rx="0.7" />
+                <rect x="6.1" y="6.1" width="2.8" height="2.8" rx="0.7" />
+                <rect x="11.7" y="6.1" width="2.8" height="2.8" rx="0.7" />
+                <rect x="0.5" y="11.7" width="2.8" height="2.8" rx="0.7" />
+                <rect x="6.1" y="11.7" width="2.8" height="2.8" rx="0.7" />
+                <rect x="11.7" y="11.7" width="2.8" height="2.8" rx="0.7" />
+            </svg>
+            <span class="dock-label mono" id="dockLabel">PROFILE</span>
+        </button>
+
+        <div class="dock-actions">
+            <!-- Invert Colour -->
+            <button type="button" class="dock-icon-btn" id="dockThemeBtn" title="Invert colour"
+                aria-label="Invert colour" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" />
+                </svg>
+            </button>
+
+            <!-- Shader Scan FX -->
+            <button type="button" class="dock-icon-btn" id="dockFxBtn" title="Toggle optical scan"
+                aria-label="Toggle optical scan" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round">
+                    <path
+                        d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+            </button>
+
+            <!-- Sound Toggle -->
+            <button type="button" class="dock-icon-btn active" id="dockSoundBtn" title="Toggle tactile audio"
+                aria-label="Toggle tactile audio" aria-pressed="true">
+                <svg class="wave-svg" width="18" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round">
+                    <path class="wave-path" d="M2 8 C5 2, 7 2, 9 8 C11 14, 13 14, 15 8 C17 2, 19 2, 22 8" />
+                </svg>
+            </button>
+        </div>
+    </nav>
 
     <script type="module" src="./main.js"></script>
 </body>
