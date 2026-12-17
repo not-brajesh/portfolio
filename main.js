@@ -8,575 +8,452 @@ const smoothstep = (e0, e1, x) => {
 };
 
 const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// ---- Case Study Data (Act 3 Artifacts) ----
-const CASES = [
+// ---- Rift Worlds Metadata (Act 3 Non-Euclidean Portals) ----
+const RIFTS = [
     {
-        kicker: 'ARTIFACT 01 · SOLO BUILD',
-        title: 'CabinSpect',
+        tag: 'RIFT 01 // INDUSTRIAL VISION',
+        name: 'CABINSPECT',
+        short: 'Solo-built industrial electrical cabinet inspection AI. Click portal to fly inside.',
         summary:
-            'Solo-engineered industrial electrical cabinet inspection platform. Detects wiring mismatches, component placement, and panel anomalies using multi-stage computer vision tuned for real factory lighting.',
-        stats: [
-            { value: 'Solo Build', label: 'End-to-end architecture & CV pipeline' },
-            { value: 'Celestia 2026', label: 'Presented in Bangalore 24-hr build' }
-        ],
-        tags: ['Python', 'OpenCV', 'YOLO', 'Grounding DINO', 'Flask'],
-        github: 'https://github.com/not-brajesh'
+            'Engineered solo end-to-end to inspect electrical control cabinets under real shop-floor glare. Detects missing breakers, wiring anomalies, and layout mismatches using multi-stage vision models.',
+        specs: ['SOLO BUILD', 'OPENCV', 'YOLO', 'GROUNDING DINO', 'CELESTIA 2026'],
+        repo: 'https://github.com/not-brajesh',
+        color: '#e64749'
     },
     {
-        kicker: 'ARTIFACT 02 · SURVEILLANCE AI',
-        title: 'NETRA-AI',
+        tag: 'RIFT 02 // REAL-TIME SURVEILLANCE',
+        name: 'NETRA-AI',
+        short: 'Modular threat-analysis surveillance pipeline with local VLM inference. Click to enter.',
         summary:
-            'Modular real-time surveillance and threat-analysis engine combining fast frame capture with local vision-language inference — built for low-latency alerts without cloud dependency.',
-        stats: [
-            { value: '3x Winner', label: 'Led Team AXE to national podium' },
-            { value: 'Local VLM', label: 'Offline inference via Ollama & OpenCV' }
-        ],
-        tags: ['Python', 'LLaVA / Ollama', 'OpenCV', 'PyTorch', 'Real-Time'],
-        github: 'https://github.com/not-brajesh'
+            'Led Team AXE to a national hackathon podium with an offline-first surveillance engine pairing OpenCV frame pipelines with local vision-language reasoning via Ollama.',
+        specs: ['3x WINNER', 'LLAVA / OLLAMA', 'PYTORCH', 'LOCAL-FIRST', 'LOW LATENCY'],
+        repo: 'https://github.com/not-brajesh',
+        color: '#38bdf8'
     },
     {
-        kicker: 'ARTIFACT 03 · HARDWARE + VISION',
-        title: 'Tattva',
+        tag: 'RIFT 03 // HARDWARE + OPTICS',
+        name: 'TATTVA',
+        short: 'Hardware-assisted weighing & 25 mm ArUco dimensional measurement rig. Click to enter.',
         summary:
-            'Hardware-assisted weighing and dimensional measurement prototype combining a digital kitchen scale, 25 mm ArUco fiducial calibration markers, Flask backend, and local vision-OCR inference.',
-        stats: [
-            { value: '25 mm ArUco', label: 'Sub-centimeter planar scale calibration' },
-            { value: 'Hybrid Rig', label: 'Physical weight + optical dimensions' }
-        ],
-        tags: ['ArUco', 'OpenCV', 'Flask', 'Ollama Vision', 'Hardware'],
-        github: 'https://github.com/not-brajesh'
+            'Bridges a physical kitchen scale, 25 mm ArUco fiducial calibration markers, Flask backend, and local Ollama OCR/vision models to capture real-world object weight and dimensions simultaneously.',
+        specs: ['25MM ARUCO', 'FLASK', 'OLLAMA VISION', 'HARDWARE RIG', 'OCR'],
+        repo: 'https://github.com/not-brajesh',
+        color: '#f59e0b'
     }
 ];
 
-const ACT_TITLES = [
-    'ACT I — THE VOID & THE SPARK',
-    'ACT II — THE BLUEPRINT AWAKENING',
-    'ACT III — HALL OF ARTIFACTS / CABINSPECT',
-    'ACT III — HALL OF ARTIFACTS / NETRA-AI',
-    'ACT III — HALL OF ARTIFACTS / TATTVA',
-    'ACT IV — THE ENGINE ROOM',
-    'ACT V — THE HORIZON'
+const ACT_HUD_LABELS = [
+    'ACT 01 · SINGULARITY & GRAVITY WELL',
+    'ACT 02 · LIDAR MIND PALACE',
+    'ACT 03 · DIMENSIONAL RIFTS',
+    'ACT 04 · EXPLODED ENGINE',
+    'ACT 05 · MIRROR HORIZON',
+    'ACT 06 · INFINITE RECURSION'
 ];
 
-// ---- 1. Preloader ----
-const preloader = document.getElementById('preloader');
-const preNum = document.getElementById('preNum');
-const preBar = document.getElementById('preBar');
-const preStart = performance.now();
-const preDur = reducedMotion ? 160 : 1000;
+const ACT_HINTS = [
+    'SCROLL TO DIVE INTO EVENT HORIZON · HOLD SPACE FOR X-RAY',
+    '360° LIDAR RECONSTRUCTION · HOLD SPACE FOR WIREFRAME STRIP',
+    'MOVE CURSOR FOR PORTAL PARALLAX · CLICK RIFT TO FLY INSIDE',
+    'DRAG TO ORBIT ENGINE 360° · CLICK LAYER TO ISOLATE',
+    'TYPE IN MONOLITH TO RIPPLE WATER · CLICK SEND BEAM',
+    'SEAMLESS LOOP COMPLETE · CLICK UNLOCK FREE-CAM TO FLY'
+];
 
-const runPreloader = () => {
-    const k = clamp((performance.now() - preStart) / preDur, 0, 1);
-    const p = smoothstep(0, 1, k) * 100;
-    preNum.textContent = String(Math.floor(p)).padStart(2, '0');
-    preBar.style.width = `${p}%`;
-    if (k < 1) {
-        requestAnimationFrame(runPreloader);
-    } else {
-        setTimeout(() => preloader.classList.add('done'), 110);
+// ---- 1. Smart GPU Tiering ----
+const detectTier = () => {
+    const cores = navigator.hardwareConcurrency || 4;
+    if (isMobile() || cores <= 4) {
+        return { name: 'TIER ECO', particles: 12000, bloom: false, portalScale: 0.45, dpr: 1.25 };
     }
+    return { name: 'TIER ULTRA', particles: 48000, bloom: true, portalScale: 0.65, dpr: Math.min(window.devicePixelRatio, 1.5) };
 };
-runPreloader();
+const GPU = detectTier();
 
-// ---- 2. Procedural Cinematic Audio Engine (Zero MP3 files) ----
-let audioCtx = null;
-let soundOn = false;
-let droneGain = null;
+// ---- 2. Procedural Spatial Audio Engine (Web Audio API) ----
+const AudioEngine = (() => {
+    let ctx = null;
+    let enabled = false;
+    let master = null;
+    let subGain = null;
+    let windFilter = null;
+    let windGain = null;
+    let xrayOsc = null;
+    let xrayGain = null;
 
+    const setup = () => {
+        if (ctx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = 0.0001;
+        master.connect(ctx.destination);
+
+        // Sub-bass spatial drone (swells near monoliths)
+        const subOsc = ctx.createOscillator();
+        subOsc.type = 'sine';
+        subOsc.frequency.value = 46;
+        const subOsc2 = ctx.createOscillator();
+        subOsc2.type = 'triangle';
+        subOsc2.frequency.value = 92;
+        const subLP = ctx.createBiquadFilter();
+        subLP.type = 'lowpass';
+        subLP.frequency.value = 140;
+        subGain = ctx.createGain();
+        subGain.gain.value = 0.14;
+        subOsc.connect(subLP);
+        subOsc2.connect(subLP);
+        subLP.connect(subGain);
+        subGain.connect(master);
+        subOsc.start();
+        subOsc2.start();
+
+        // Doppler scroll wind noise
+        const bufLen = ctx.sampleRate * 2;
+        const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+        const wind = ctx.createBufferSource();
+        wind.buffer = buf;
+        wind.loop = true;
+        windFilter = ctx.createBiquadFilter();
+        windFilter.type = 'bandpass';
+        windFilter.frequency.value = 260;
+        windFilter.Q.value = 2.2;
+        windGain = ctx.createGain();
+        windGain.gain.value = 0.001;
+        wind.connect(windFilter);
+        windFilter.connect(windGain);
+        windGain.connect(master);
+        wind.start();
+
+        // X-Ray laser hum
+        xrayOsc = ctx.createOscillator();
+        xrayOsc.type = 'sawtooth';
+        xrayOsc.frequency.value = 138;
+        const xrayBP = ctx.createBiquadFilter();
+        xrayBP.type = 'bandpass';
+        xrayBP.frequency.value = 480;
+        xrayGain = ctx.createGain();
+        xrayGain.gain.value = 0.0001;
+        xrayOsc.connect(xrayBP);
+        xrayBP.connect(xrayGain);
+        xrayGain.connect(master);
+        xrayOsc.start();
+    };
+
+    const setEnabled = (on) => {
+        setup();
+        enabled = on;
+        if (!ctx || !master) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        master.gain.setTargetAtTime(on ? 0.45 : 0.0001, ctx.currentTime, 0.2);
+    };
+
+    const bassDrop = () => {
+        if (!enabled || !ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, t);
+        osc.frequency.exponentialRampToValueAtTime(34, t + 0.85);
+        g.gain.setValueAtTime(0.35, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(t);
+        osc.stop(t + 1.05);
+    };
+
+    const metallicPing = (freq = 780, vol = 0.06) => {
+        if (!enabled || !ctx) return;
+        const t = ctx.currentTime;
+        [1, 1.498].forEach((mult, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq * mult, t);
+            g.gain.setValueAtTime(vol / (idx + 1), t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+            osc.connect(g);
+            g.connect(master);
+            osc.start(t);
+            osc.stop(t + 0.36);
+        });
+    };
+
+    const rippleDrop = () => {
+        if (!enabled || !ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const f = 520 + Math.random() * 280;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t);
+        osc.frequency.exponentialRampToValueAtTime(f * 1.32, t + 0.08);
+        g.gain.setValueAtTime(0.055, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(t);
+        osc.stop(t + 0.24);
+    };
+
+    const beamFire = () => {
+        if (!enabled || !ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, t);
+        osc.frequency.exponentialRampToValueAtTime(1180, t + 0.65);
+        g.gain.setValueAtTime(0.18, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(t);
+        osc.stop(t + 0.95);
+    };
+
+    const updateSpatial = (speedAbs, monolithProximity, xrayAmt) => {
+        if (!enabled || !ctx) return;
+        const t = ctx.currentTime;
+        subGain.gain.setTargetAtTime(0.12 + monolithProximity * 0.22, t, 0.1);
+        windFilter.frequency.setTargetAtTime(220 + speedAbs * 2400, t, 0.08);
+        windGain.gain.setTargetAtTime(clamp(speedAbs * 0.48, 0.001, 0.22), t, 0.08);
+        xrayGain.gain.setTargetAtTime(xrayAmt * 0.06, t, 0.06);
+    };
+
+    return { setEnabled, isOn: () => enabled, bassDrop, metallicPing, rippleDrop, beamFire, updateSpatial };
+})();
+
+// ---- 3. Act 0 Boot Sequence ----
+const bootScreen = document.getElementById('bootScreen');
+const bootPercent = document.getElementById('bootPercent');
+const bootBar = document.getElementById('bootBar');
+const bootStatusL = document.getElementById('bootStatusL');
+const bootStatusR = document.getElementById('bootStatusR');
+const bootTier = document.getElementById('bootTier');
+const enterSoundBtn = document.getElementById('enterSoundBtn');
+const enterMuteBtn = document.getElementById('enterMuteBtn');
+const shutterFlash = document.getElementById('shutterFlash');
 const soundToggle = document.getElementById('soundToggle');
-const soundLabel = document.getElementById('soundLabel');
+const hudTier = document.getElementById('hudTier');
 
-const initAudio = () => {
-    if (audioCtx) return;
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    audioCtx = new Ctx();
+document.body.classList.add('locked');
+bootTier.textContent = `${GPU.name} // ${Math.round(GPU.particles / 1000)}K GPU PARTICLES`;
+hudTier.textContent = `${GPU.name} · ${Math.round(GPU.particles / 1000)}K PTS`;
 
-    // Warm ambient synth drone
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 210;
-
-    droneGain = audioCtx.createGain();
-    droneGain.gain.value = 0.0001;
-
-    const osc1 = audioCtx.createOscillator();
-    const osc2 = audioCtx.createOscillator();
-    osc1.type = 'sine';
-    osc2.type = 'triangle';
-    osc1.frequency.value = 55; // A1
-    osc2.frequency.value = 82.41; // E2
-
-    osc1.connect(filter);
-    osc2.connect(filter);
-    filter.connect(droneGain);
-    droneGain.connect(audioCtx.destination);
-    osc1.start();
-    osc2.start();
-};
-
-const playChime = (freq = 920) => {
-    if (!soundOn || !audioCtx) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    osc.frequency.exponentialRampToValueAtTime(freq * 1.48, now + 0.14);
-    gain.gain.setValueAtTime(0.028, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 0.3);
-};
-
-const playWhoosh = () => {
-    if (!soundOn || !audioCtx) return;
-    const now = audioCtx.currentTime;
-    const bufferSize = Math.floor(audioCtx.sampleRate * 0.35);
-    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.25;
-
-    const noise = audioCtx.createBufferSource();
-    noise.buffer = buffer;
-
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.Q.value = 1.6;
-    filter.frequency.setValueAtTime(220, now);
-    filter.frequency.exponentialRampToValueAtTime(980, now + 0.16);
-    filter.frequency.exponentialRampToValueAtTime(180, now + 0.34);
-
-    const gain = audioCtx.createGain();
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.045, now + 0.12);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
-
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(audioCtx.destination);
-    noise.start(now);
-};
-
-soundToggle.addEventListener('click', () => {
-    initAudio();
-    soundOn = !soundOn;
-    soundToggle.classList.toggle('on', soundOn);
-    soundToggle.setAttribute('aria-pressed', String(soundOn));
-    soundLabel.textContent = soundOn ? 'SOUND ON' : 'SOUND OFF';
-    if (audioCtx && droneGain) {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        droneGain.gain.setTargetAtTime(soundOn ? 0.038 : 0.0001, audioCtx.currentTime, 0.35);
-        if (soundOn) playChime(740);
+let booted = false;
+const bootStart = performance.now();
+const bootStep = () => {
+    const k = clamp((performance.now() - bootStart) / 1350, 0, 1);
+    const p = Math.floor(smoothstep(0, 1, k) * 100);
+    bootPercent.textContent = String(p).padStart(2, '0');
+    bootBar.style.width = `${p}%`;
+    if (p > 40) bootStatusL.textContent = 'SYNCING SHADERS // COMPILING GLSL';
+    if (p > 80) bootStatusR.textContent = 'GPU PIPELINE READY';
+    if (k < 1) {
+        requestAnimationFrame(bootStep);
+    } else {
+        enterSoundBtn.disabled = false;
+        enterMuteBtn.disabled = false;
+        enterSoundBtn.classList.add('ready');
+        enterMuteBtn.classList.add('ready');
     }
+};
+bootStep();
+
+const launchArchive = (withSound) => {
+    if (booted) return;
+    booted = true;
+    AudioEngine.setEnabled(withSound);
+    soundToggle.textContent = withSound ? 'AUDIO ON' : 'AUDIO OFF';
+    soundToggle.classList.toggle('active', withSound);
+    soundToggle.setAttribute('aria-pressed', String(withSound));
+    if (withSound) AudioEngine.bassDrop();
+
+    shutterFlash.classList.add('fire');
+    bootScreen.classList.add('is-gone');
+    document.body.classList.remove('locked');
+    window.scrollTo(0, 0);
+};
+
+enterSoundBtn.addEventListener('click', () => launchArchive(true));
+enterMuteBtn.addEventListener('click', () => launchArchive(false));
+soundToggle.addEventListener('click', () => {
+    const next = !AudioEngine.isOn();
+    AudioEngine.setEnabled(next);
+    soundToggle.textContent = next ? 'AUDIO ON' : 'AUDIO OFF';
+    soundToggle.classList.toggle('active', next);
+    soundToggle.setAttribute('aria-pressed', String(next));
+    if (next) AudioEngine.metallicPing(840);
 });
 
-// ---- 3. UI State, Scroll & Interactions ----
-const scrollFill = document.getElementById('scrollFill');
-const actIndicator = document.getElementById('actIndicator');
-const actPanels = Array.from(document.querySelectorAll('.act-panel'));
-const railDots = Array.from(document.querySelectorAll('.rail-dot'));
-const pillarChips = Array.from(document.querySelectorAll('.pillar-chip'));
-const horizonCtas = document.getElementById('horizonCtas');
+// ---- 4. Diegetic 3D Engraved Monolith Texture Factory ----
+const makeMonolithTexture = (code, heading, lines, metric) => {
+    const c = document.createElement('canvas');
+    c.width = 768;
+    c.height = 1280;
+    const ctx = c.getContext('2d');
 
+    ctx.fillStyle = '#070709';
+    ctx.fillRect(0, 0, 768, 1280);
+
+    // Subtle brushed obsidian lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+    for (let y = 0; y < 1280; y += 6) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(768, y);
+        ctx.stroke();
+    }
+
+    // Engraved outer border
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(36, 36, 696, 1208);
+
+    // Accent header strip
+    ctx.fillStyle = '#e64749';
+    ctx.fillRect(72, 110, 64, 5);
+    ctx.font = '500 26px "JetBrains Mono", monospace';
+    ctx.fillText(code, 72, 165);
+
+    ctx.fillStyle = '#f5f5f7';
+    ctx.font = '700 88px "Space Grotesk", sans-serif';
+    ctx.fillText(heading, 70, 290);
+
+    // Big engraved stat
+    ctx.fillStyle = '#e64749';
+    ctx.font = '700 132px "Space Grotesk", sans-serif';
+    ctx.fillText(metric, 70, 520);
+
+    // Divider
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    ctx.fillRect(72, 575, 624, 2);
+
+    // Body lines
+    ctx.fillStyle = 'rgba(245,245,247,0.78)';
+    ctx.font = '400 32px Inter, sans-serif';
+    lines.forEach((line, idx) => {
+        ctx.fillText(line, 72, 650 + idx * 54);
+    });
+
+    // Footer micro-telemetry
+    ctx.fillStyle = 'rgba(245,245,247,0.38)';
+    ctx.font = '400 22px "JetBrains Mono", monospace';
+    ctx.fillText('BRAJESH KUMAR // PUNE, IN', 72, 1185);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    return tex;
+};
+
+// ---- 5. Global Interactive State ----
 let scrollTarget = 0;
 let scrollSmooth = 0;
-let currentPanelIdx = 0;
-let hoveredLayer = -1;
-let hoveredArtifact = -1;
-let zoomedArtifact = -1;
-let horizonBoost = 0;
+let scrollVel = 0;
+let currentStage = 0;
+
+// Hold-to-X-Ray state
+let xrayHeld = false;
+let xrayToggleOn = false;
+let xrayAmt = 0;
+
+// Act 3 Portal state
+let activePortalIdx = 0; // Nearest portal in hall
+let insideRift = -1; // -1 = main world, 0..2 = inside portal room
+let riftBlend = 0;
+
+// Act 4 Exploded Engine state
+let engineYaw = 0;
+let enginePitch = 0.22;
+let draggingEngine = false;
+let isolatedLayer = -1;
+
+// Act 5 Water Ripples + Light Beam
+const MAX_RIPPLES = 10;
+const ripples = Array.from({ length: MAX_RIPPLES }, () => new THREE.Vector4(0.5, 0.5, -100, 0));
+let rippleCursor = 0;
+let beamTriggerTime = -10;
+
+// Act 6 Free-Cam state
+let freeCamActive = false;
+const keys = {};
+const freeEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+let draggingFree = false;
+
+const pointer = { x: 0, y: 0, sx: 0, sy: 0, rawX: window.innerWidth * 0.5, rawY: window.innerHeight * 0.5, lastX: 0, lastY: 0 };
 
 const updateScrollTarget = () => {
+    if (freeCamActive || insideRift !== -1) return;
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     scrollTarget = clamp(window.scrollY / max, 0, 1);
 };
-updateScrollTarget();
 window.addEventListener('scroll', updateScrollTarget, { passive: true });
 
-// Rail jumps & home link
-const jumpToProgress = (p) => {
-    closeCaseStudy();
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    window.scrollTo({ top: p * max, behavior: 'smooth' });
-    playChime(660);
-};
-
-railDots.forEach((btn) => {
-    btn.addEventListener('click', () => jumpToProgress(parseFloat(btn.dataset.jump || '0')));
-    btn.addEventListener('mouseenter', () => playChime(1040));
-});
-
-document.getElementById('brandHome').addEventListener('click', (e) => {
-    e.preventDefault();
-    jumpToProgress(0);
-});
-
-// Act 4 skill layer hover isolation
-pillarChips.forEach((chip) => {
-    const layerIdx = parseInt(chip.dataset.layer, 10);
-    chip.addEventListener('mouseenter', () => {
-        hoveredLayer = layerIdx;
-        pillarChips.forEach((c, i) => c.classList.toggle('is-lit', i === layerIdx));
-        playChime(720 + layerIdx * 110);
-    });
-    chip.addEventListener('mouseleave', () => {
-        hoveredLayer = -1;
-        pillarChips.forEach((c) => c.classList.remove('is-lit'));
-    });
-    chip.addEventListener('click', () => {
-        hoveredLayer = hoveredLayer === layerIdx ? -1 : layerIdx;
-        pillarChips.forEach((c, i) => c.classList.toggle('is-lit', i === hoveredLayer));
-        playChime(880 + layerIdx * 90);
-    });
-});
-
-// Act 5 CTA hover brightens the horizon sun
-if (horizonCtas) {
-    horizonCtas.querySelectorAll('a, button').forEach((el) => {
-        el.addEventListener('mouseenter', () => {
-            horizonBoost = 1;
-            playChime(980);
-        });
-        el.addEventListener('mouseleave', () => {
-            horizonBoost = 0;
-        });
-    });
-}
-
-// Copy Email button
-const copyEmailBtn = document.getElementById('copyEmailBtn');
-const copyBadge = document.getElementById('copyBadge');
-copyEmailBtn.addEventListener('click', async () => {
-    try {
-        await navigator.clipboard.writeText('kbrajesh5688@gmail.com');
-        copyBadge.textContent = 'COPIED';
-        playChime(1240);
-        setTimeout(() => (copyBadge.textContent = 'COPY'), 1800);
-    } catch { }
-});
-
-// Case Study Modal controls
-const caseModal = document.getElementById('caseModal');
-const caseBackdrop = document.getElementById('caseBackdrop');
-const caseClose = document.getElementById('caseClose');
-const caseKicker = document.getElementById('caseKicker');
-const caseTitle = document.getElementById('caseTitle');
-const caseSummary = document.getElementById('caseSummary');
-const caseDetails = document.getElementById('caseDetails');
-const caseTags = document.getElementById('caseTags');
-const caseGithub = document.getElementById('caseGithub');
-const caseNext = document.getElementById('caseNext');
-
-const openCaseStudy = (idx) => {
-    const item = CASES[idx];
-    if (!item) return;
-    zoomedArtifact = idx;
-    caseKicker.textContent = item.kicker;
-    caseTitle.textContent = item.title;
-    caseSummary.textContent = item.summary;
-    caseDetails.innerHTML = item.stats
-        .map((s) => `<div class="case-stat"><strong>${s.value}</strong><span>${s.label}</span></div>`)
-        .join('');
-    caseTags.innerHTML = item.tags.map((t) => `<span>${t}</span>`).join('');
-    caseGithub.href = item.github;
-
-    document.body.classList.add('case-open');
-    caseModal.setAttribute('aria-hidden', 'false');
-    playChime(1120);
-};
-
-const closeCaseStudy = () => {
-    if (!document.body.classList.contains('case-open')) return;
-    zoomedArtifact = -1;
-    document.body.classList.remove('case-open');
-    caseModal.setAttribute('aria-hidden', 'true');
-    playChime(520);
-};
-
-document.querySelectorAll('[data-case]').forEach((btn) => {
-    btn.addEventListener('click', () => openCaseStudy(parseInt(btn.dataset.case, 10)));
-    btn.addEventListener('mouseenter', () => playChime(880));
-});
-caseBackdrop.addEventListener('click', closeCaseStudy);
-caseClose.addEventListener('click', closeCaseStudy);
-caseNext.addEventListener('click', () => openCaseStudy((zoomedArtifact + 1) % CASES.length));
-window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeCaseStudy();
-});
-
-// Pointer & Custom Cursor
-const pointer = { x: 0, y: 0, sx: 0, sy: 0, rawX: window.innerWidth * 0.5, rawY: window.innerHeight * 0.5 };
-const ringPos = { x: pointer.rawX, y: pointer.rawY };
-const cursorDot = document.getElementById('cursorDot');
-const cursorRing = document.getElementById('cursorRing');
-const cursorTag = document.getElementById('cursorTag');
-
-window.addEventListener(
-    'pointermove',
-    (e) => {
-        pointer.rawX = e.clientX;
-        pointer.rawY = e.clientY;
-        pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-        pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-    },
-    { passive: true }
-);
-
-// ---- 4. Procedural Canvas Textures (Live Screens & Glows) ----
-const makeGlowSprite = (innerHex, outerHex) => {
-    const c = document.createElement('canvas');
-    c.width = 256;
-    c.height = 256;
-    const ctx = c.getContext('2d');
-    const g = ctx.createRadialGradient(128, 128, 4, 128, 128, 128);
-    g.addColorStop(0, innerHex);
-    g.addColorStop(0.35, outerHex);
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 256, 256);
-    return new THREE.CanvasTexture(c);
-};
-
-// Live animated CabinSpect preview screen
-const screenCanvas = document.createElement('canvas');
-screenCanvas.width = 512;
-screenCanvas.height = 320;
-const sCtx = screenCanvas.getContext('2d');
-const screenTex = new THREE.CanvasTexture(screenCanvas);
-
-const updateCabinScreen = (t) => {
-    sCtx.fillStyle = '#090a0f';
-    sCtx.fillRect(0, 0, 512, 320);
-
-    // Subtle circuit grid
-    sCtx.strokeStyle = 'rgba(255,255,255,0.06)';
-    sCtx.lineWidth = 1;
-    for (let x = 0; x < 512; x += 32) {
-        sCtx.beginPath();
-        sCtx.moveTo(x, 0);
-        sCtx.lineTo(x, 320);
-        sCtx.stroke();
-    }
-    for (let y = 0; y < 320; y += 32) {
-        sCtx.beginPath();
-        sCtx.moveTo(0, y);
-        sCtx.lineTo(512, y);
-        sCtx.stroke();
-    }
-
-    // Cabinet module blocks
-    const boxes = [
-        { x: 46, y: 66, w: 120, h: 82, ok: true, lbl: 'MCB-01 OK' },
-        { x: 186, y: 66, w: 130, h: 82, ok: true, lbl: 'RELAY-04 OK' },
-        { x: 336, y: 66, w: 130, h: 82, ok: false, lbl: 'WIRE FAULT' },
-        { x: 46, y: 170, w: 210, h: 98, ok: true, lbl: 'BUSBAR NOMINAL' },
-        { x: 276, y: 170, w: 190, h: 98, ok: true, lbl: 'TERMINAL PASS' }
-    ];
-
-    boxes.forEach((b) => {
-        sCtx.fillStyle = b.ok ? 'rgba(56,189,248,0.08)' : 'rgba(230,71,73,0.18)';
-        sCtx.strokeStyle = b.ok ? '#38bdf8' : '#e64749';
-        sCtx.lineWidth = 2;
-        sCtx.fillRect(b.x, b.y, b.w, b.h);
-        sCtx.strokeRect(b.x, b.y, b.w, b.h);
-        sCtx.fillStyle = b.ok ? '#e2f4ff' : '#ff9b9d';
-        sCtx.font = '600 12px monospace';
-        sCtx.fillText(b.lbl, b.x + 10, b.y + 22);
-    });
-
-    // Scanning laser bar
-    const scanY = ((t * 90) % 280) + 20;
-    const lg = sCtx.createLinearGradient(0, scanY - 24, 0, scanY + 24);
-    lg.addColorStop(0, 'rgba(230,71,73,0)');
-    lg.addColorStop(0.5, 'rgba(230,71,73,0.55)');
-    lg.addColorStop(1, 'rgba(230,71,73,0)');
-    sCtx.fillStyle = lg;
-    sCtx.fillRect(0, scanY - 24, 512, 48);
-
-    sCtx.fillStyle = '#f5f5f7';
-    sCtx.font = '700 13px monospace';
-    sCtx.fillText('CABINSPECT // LIVE PANEL AUDIT', 46, 38);
-    screenTex.needsUpdate = true;
-};
-
-// Procedural ArUco fiducial texture for Tattva cube
-const makeArucoTexture = () => {
-    const c = document.createElement('canvas');
-    c.width = 256;
-    c.height = 256;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#0a0a0d';
-    ctx.fillRect(0, 0, 256, 256);
-    ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 6;
-    ctx.strokeRect(18, 18, 220, 220);
-    const pat = [
-        [1, 0, 1, 1],
-        [0, 1, 0, 1],
-        [1, 1, 0, 0],
-        [0, 1, 1, 1]
-    ];
-    const cell = 38;
-    for (let r = 0; r < 4; r++) {
-        for (let col = 0; col < 4; col++) {
-            if (pat[r][col]) {
-                ctx.fillStyle = '#f5f5f7';
-                ctx.fillRect(52 + col * cell, 52 + r * cell, cell - 4, cell - 4);
-            }
-        }
-    }
-    return new THREE.CanvasTexture(c);
-};
-
-// ---- 5. Three.js 5-Act Cinematic Engine ----
+// ---- 6. Three.js Engine + Post-Processing + Portals ----
 const canvas = document.getElementById('webgl');
 
-const start3D = async () => {
+const startEngine = async () => {
     const scene = new THREE.Scene();
-    const fogColor = new THREE.Color('#050507');
-    scene.background = fogColor.clone();
-    scene.fog = new THREE.FogExp2(fogColor, 0.042);
+    scene.background = new THREE.Color('#020204');
+    scene.fog = new THREE.FogExp2('#020204', 0.022);
 
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 220);
-    camera.position.set(0, 0.25, 8.6);
+    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 280);
+    camera.position.set(0, 0.2, 8.6);
 
     const renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: !isMobile(),
         powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(GPU.dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.1;
 
-    // Load studio reflections + selective bloom cleanly with safe fallback
+    // Post-processing: Bloom + Velocity Chromatic Aberration + X-Ray Shockwave Laser
     let composer = null;
     let bloomPass = null;
+    let filmPass = null;
+
+    const filmUniforms = {
+        tDiffuse: { value: null },
+        uTime: { value: 0 },
+        uChroma: { value: 0 },
+        uXray: { value: 0 },
+        uXrayWave: { value: 0 }
+    };
+
     try {
-        const [{ RoomEnvironment }, { EffectComposer }, { RenderPass }, { UnrealBloomPass }] = await Promise.all([
-            import('three/addons/environments/RoomEnvironment.js'),
-            import('three/addons/postprocessing/EffectComposer.js'),
-            import('three/addons/postprocessing/RenderPass.js'),
-            import('three/addons/postprocessing/UnrealBloomPass.js')
-        ]);
+        const [{ RoomEnvironment }, { EffectComposer }, { RenderPass }, { UnrealBloomPass }, { ShaderPass }] =
+            await Promise.all([
+                import('three/addons/environments/RoomEnvironment.js'),
+                import('three/addons/postprocessing/EffectComposer.js'),
+                import('three/addons/postprocessing/RenderPass.js'),
+                import('three/addons/postprocessing/UnrealBloomPass.js'),
+                import('three/addons/postprocessing/ShaderPass.js')
+            ]);
+
         const pmrem = new THREE.PMREMGenerator(renderer);
         scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        scene.environmentIntensity = 0.65;
+        scene.environmentIntensity = 0.55;
 
         composer = new EffectComposer(renderer);
         composer.addPass(new RenderPass(scene, camera));
-        bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.55, 0.55, 0.58);
-        composer.addPass(bloomPass);
-    } catch (e) {
-        console.warn('Running direct WebGL renderer:', e);
-    }
+        if (GPU.bloom) {
+            bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.52, 0.55, 0.62);
+            composer.addPass(bloomPass);
+        }
 
-    // Global Lighting
-    const ambientLight = new THREE.AmbientLight('#8ea8d8', 0.32);
-    scene.add(ambientLight);
-
-    const rimLight = new THREE.DirectionalLight('#ffffff', 1.4);
-    rimLight.position.set(5, 8, 6);
-    scene.add(rimLight);
-
-    // ==========================================================
-    // ACT 1: THE VOID & THE SPARK (z = 0)
-    // ==========================================================
-    const act1Group = new THREE.Group();
-    scene.add(act1Group);
-
-    const prismGeo = new THREE.OctahedronGeometry(1.45, 0);
-    prismGeo.scale(0.78, 1.38, 0.78);
-    const prismMat = new THREE.MeshPhysicalMaterial({
-        color: '#090a0f',
-        roughness: 0.08,
-        metalness: 0.15,
-        transmission: 0.76,
-        thickness: 1.8,
-        ior: 1.55,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08
-    });
-    const prism = new THREE.Mesh(prismGeo, prismMat);
-    act1Group.add(prism);
-
-    const prismEdges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(prismGeo),
-        new THREE.LineBasicMaterial({ color: '#ffb86c', transparent: true, opacity: 0.42 })
-    );
-    prism.add(prismEdges);
-
-    // Inner Glowing Spark
-    const sparkCore = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.18, 2),
-        new THREE.MeshBasicMaterial({ color: '#ffcf70' })
-    );
-    act1Group.add(sparkCore);
-
-    const sparkGlow = new THREE.Sprite(
-        new THREE.SpriteMaterial({
-            map: makeGlowSprite('rgba(255,236,180,1)', 'rgba(230,71,73,0.45)'),
-            blending: THREE.AdditiveBlending,
-            transparent: true,
-            depthWrite: false
-        })
-    );
-    sparkGlow.scale.set(2.3, 2.3, 1);
-    act1Group.add(sparkGlow);
-
-    const sparkLight = new THREE.PointLight('#ffaa44', 5.5, 14);
-    act1Group.add(sparkLight);
-
-    // Interactive Cursor-Repelling Dust Field
-    const dustCount = isMobile() ? 450 : 1100;
-    const dustBase = new Float32Array(dustCount * 3);
-    const dustPos = new Float32Array(dustCount * 3);
-    for (let i = 0; i < dustCount; i++) {
-        const x = (Math.random() - 0.5) * 20;
-        const y = (Math.random() - 0.5) * 14;
-        const z = 7 - Math.random() * 88;
-        dustBase[i * 3] = dustPos[i * 3] = x;
-        dustBase[i * 3 + 1] = dustPos[i * 3 + 1] = y;
-        dustBase[i * 3 + 2] = dustPos[i * 3 + 2] = z;
-    }
-    const dustGeo = new THREE.BufferGeometry();
-    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-    const dustMat = new THREE.PointsMaterial({
-        map: makeGlowSprite('rgba(255,255,255,0.9)', 'rgba(255,200,150,0.2)'),
-        size: 0.14,
-        transparent: true,
-        opacity: 0.58,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-    });
-    const dust = new THREE.Points(dustGeo, dustMat);
-    scene.add(dust);
-
-    // ==========================================================
-    // ACT 2: THE BLUEPRINT AWAKENING (z = -15)
-    // ==========================================================
-    const act2Group = new THREE.Group();
-    act2Group.position.set(0, 0, -15);
-    scene.add(act2Group);
-
-    const gridUniforms = {
-        uTime: { value: 0 },
-        uWave: { value: 0 }
-    };
-    const gridFloor = new THREE.Mesh(
-        new THREE.PlaneGeometry(36, 36, 1, 1),
-        new THREE.ShaderMaterial({
-            uniforms: gridUniforms,
-            transparent: true,
-            depthWrite: false,
-            side: THREE.DoubleSide,
+        filmPass = new ShaderPass({
+            uniforms: filmUniforms,
             vertexShader: /* glsl */ `
         varying vec2 vUv;
         void main() {
@@ -585,231 +462,636 @@ const start3D = async () => {
         }
       `,
             fragmentShader: /* glsl */ `
+        uniform sampler2D tDiffuse;
         uniform float uTime;
-        uniform float uWave;
+        uniform float uChroma;
+        uniform float uXray;
+        uniform float uXrayWave;
         varying vec2 vUv;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+        }
+
         void main() {
-          vec2 p = (vUv - 0.5) * 24.0;
-          vec2 grid = abs(fract(p - 0.5) - 0.5) / fwidth(p);
-          float line = 1.0 - min(min(grid.x, grid.y), 1.0);
-          float dist = length(p);
-          float pulse = exp(-pow(dist - uWave * 16.0, 2.0) * 0.45);
-          float fade = 1.0 - smoothstep(4.0, 12.0, dist);
-          vec3 col = mix(vec3(0.14, 0.36, 0.78), vec3(0.32, 0.82, 1.0), pulse);
-          float alpha = (line * 0.42 + pulse * 0.45) * fade * smoothstep(0.0, 0.15, uWave);
-          gl_FragColor = vec4(col, alpha);
+          vec2 dir = vUv - 0.5;
+          float dist = length(dir);
+          float ca = uChroma * dist * 0.032;
+
+          vec3 col;
+          col.r = texture2D(tDiffuse, clamp(vUv + dir * ca, 0.001, 0.999)).r;
+          col.g = texture2D(tDiffuse, vUv).g;
+          col.b = texture2D(tDiffuse, clamp(vUv - dir * ca, 0.001, 0.999)).b;
+
+          // Hold-to-X-Ray Crimson Shockwave Sweep + Scanlines
+          float wavePos = uXrayWave * 1.4 - 0.2;
+          float band = exp(-pow((vUv.x - wavePos) * 18.0, 2.0)) * smoothstep(0.0, 0.08, uXrayWave) * (1.0 - smoothstep(0.92, 1.0, uXrayWave));
+          col += vec3(0.902, 0.278, 0.286) * band * 1.4;
+
+          if (uXray > 0.01) {
+            float scan = 0.92 + 0.08 * sin(vUv.y * 420.0 + uTime * 12.0);
+            float luma = dot(col, vec3(0.299, 0.587, 0.114));
+            vec3 xrayTint = mix(vec3(0.04, 0.01, 0.02), vec3(0.95, 0.32, 0.34), clamp(luma * 1.5, 0.0, 1.0));
+            col = mix(col, xrayTint * scan, uXray * 0.52);
+          }
+
+          // Subtle cinematic grain + vignette
+          float g = (hash(vUv * 800.0 + fract(uTime)) - 0.5) * 0.032;
+          col += g;
+          col *= mix(1.02, 0.62, smoothstep(0.42, 1.05, dist));
+
+          gl_FragColor = vec4(col, 1.0);
         }
       `
-        })
-    );
-    gridFloor.rotation.x = -Math.PI / 2;
-    gridFloor.position.y = -2.35;
-    act2Group.add(gridFloor);
-
-    const blueprintLight = new THREE.PointLight('#38bdf8', 5, 22);
-    blueprintLight.position.set(2, 3, 2);
-    act2Group.add(blueprintLight);
-
-    // Morphing Architectural Shapes (Wireframe -> Clay -> Polished Glass/Metal)
-    const bpShapes = [];
-    const bpGeos = [
-        new THREE.BoxGeometry(1.15, 2.5, 1.15),
-        new THREE.IcosahedronGeometry(0.85, 0),
-        new THREE.TorusGeometry(0.85, 0.22, 16, 48),
-        new THREE.BoxGeometry(0.85, 1.75, 0.85),
-        new THREE.OctahedronGeometry(0.75, 0),
-        new THREE.BoxGeometry(1.4, 0.45, 1.4)
-    ];
-    const bpTargets = [
-        new THREE.Vector3(2.3, 0.15, -0.5),
-        new THREE.Vector3(4.1, 1.25, -2.4),
-        new THREE.Vector3(1.1, -0.9, -2.8),
-        new THREE.Vector3(-2.6, 0.85, -3.5),
-        new THREE.Vector3(3.4, -1.1, 1.4),
-        new THREE.Vector3(0.6, 1.65, -4.1)
-    ];
-
-    bpGeos.forEach((g, i) => {
-        const holder = new THREE.Group();
-        const solidMat = new THREE.MeshPhysicalMaterial({
-            color: '#1b2436',
-            roughness: 0.9,
-            metalness: 0.05,
-            clearcoat: 0.0,
-            transparent: true,
-            opacity: 0
         });
-        const solid = new THREE.Mesh(g, solidMat);
-        const wire = new THREE.LineSegments(
-            new THREE.EdgesGeometry(g),
-            new THREE.LineBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.85 })
-        );
-        holder.add(solid, wire);
-        const startPos = bpTargets[i].clone().add(new THREE.Vector3((i % 2 ? 1 : -1) * 2.5, 3.2, -3.5));
-        holder.position.copy(startPos);
-        act2Group.add(holder);
-        bpShapes.push({ holder, solidMat, wireMat: wire.material, startPos, targetPos: bpTargets[i], speed: 0.25 + i * 0.07 });
-    });
-
-    // ==========================================================
-    // ACT 3: THE HALL OF ARTIFACTS (z = -26, -36, -46)
-    // ==========================================================
-    const artifacts = [];
-    const clickableMeshes = [];
-    const gallerySpot = new THREE.PointLight('#e64749', 7, 20);
-    gallerySpot.position.set(0, 3.5, -26);
-    scene.add(gallerySpot);
-
-    const makePedestal = (accentHex) => {
-        const g = new THREE.Group();
-        const base = new THREE.Mesh(
-            new THREE.CylinderGeometry(1.35, 1.55, 0.18, 48),
-            new THREE.MeshStandardMaterial({ color: '#0c0d12', roughness: 0.28, metalness: 0.85 })
-        );
-        base.position.y = -1.65;
-        const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(1.42, 0.022, 12, 64),
-            new THREE.MeshBasicMaterial({ color: accentHex })
-        );
-        ring.rotation.x = Math.PI / 2;
-        ring.position.y = -1.55;
-        g.add(base, ring);
-        return g;
-    };
-
-    // Artifact 0: CabinSpect (Sleek Floating Display Device)
-    const art0 = new THREE.Group();
-    art0.position.set(1.65, 0.1, -26);
-    art0.add(makePedestal('#e64749'));
-    const art0Float = new THREE.Group();
-    const bezel = new THREE.Mesh(
-        new THREE.BoxGeometry(2.75, 1.78, 0.12),
-        new THREE.MeshPhysicalMaterial({ color: '#111217', roughness: 0.18, metalness: 0.88, clearcoat: 0.8 })
-    );
-    const screenMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.55, 1.58),
-        new THREE.MeshBasicMaterial({ map: screenTex })
-    );
-    screenMesh.position.z = 0.068;
-    const hit0 = new THREE.Mesh(new THREE.BoxGeometry(2.9, 2.0, 0.5), new THREE.MeshBasicMaterial({ visible: false }));
-    hit0.userData.artifactIdx = 0;
-    clickableMeshes.push(hit0);
-    art0Float.add(bezel, screenMesh, hit0);
-    art0.add(art0Float);
-    scene.add(art0);
-    artifacts.push({ group: art0, floatGroup: art0Float, baseY: 0.1, hoverAmt: 0, color: new THREE.Color('#e64749') });
-
-    // Artifact 1: NETRA-AI (Kinetic Glass Sculpture & Gyroscope Lens)
-    const art1 = new THREE.Group();
-    art1.position.set(-1.65, 0.1, -36);
-    art1.add(makePedestal('#38bdf8'));
-    const art1Float = new THREE.Group();
-    const coreGlass = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.76, 1),
-        new THREE.MeshPhysicalMaterial({
-            color: '#0e293b',
-            roughness: 0.06,
-            metalness: 0.2,
-            transmission: 0.82,
-            thickness: 1.5,
-            ior: 1.5
-        })
-    );
-    const gRing1 = new THREE.Mesh(
-        new THREE.TorusGeometry(1.18, 0.032, 16, 80),
-        new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#38bdf8', emissiveIntensity: 0.9, roughness: 0.2 })
-    );
-    const gRing2 = new THREE.Mesh(
-        new THREE.TorusGeometry(1.42, 0.022, 16, 80),
-        new THREE.MeshStandardMaterial({ color: '#e0f2fe', metalness: 0.9, roughness: 0.15 })
-    );
-    gRing2.rotation.x = Math.PI / 2.4;
-    const hit1 = new THREE.Mesh(new THREE.SphereGeometry(1.55, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
-    hit1.userData.artifactIdx = 1;
-    clickableMeshes.push(hit1);
-    art1Float.add(coreGlass, gRing1, gRing2, hit1);
-    art1.add(art1Float);
-    scene.add(art1);
-    artifacts.push({ group: art1, floatGroup: art1Float, extra: [gRing1, gRing2], baseY: 0.1, hoverAmt: 0, color: new THREE.Color('#38bdf8') });
-
-    // Artifact 2: Tattva (Glowing Portal Frame + ArUco Calibration Cube)
-    const art2 = new THREE.Group();
-    art2.position.set(1.65, 0.1, -46);
-    art2.add(makePedestal('#f59e0b'));
-    const art2Float = new THREE.Group();
-    const portalArch = new THREE.Mesh(
-        new THREE.TorusGeometry(1.32, 0.055, 16, 64),
-        new THREE.MeshStandardMaterial({ color: '#f59e0b', emissive: '#f59e0b', emissiveIntensity: 1.1, roughness: 0.2 })
-    );
-    const arucoCube = new THREE.Mesh(
-        new THREE.BoxGeometry(0.92, 0.92, 0.92),
-        new THREE.MeshStandardMaterial({ map: makeArucoTexture(), roughness: 0.35, metalness: 0.45 })
-    );
-    const innerHalo = new THREE.Mesh(
-        new THREE.CircleGeometry(1.26, 48),
-        new THREE.MeshBasicMaterial({ color: '#f59e0b', transparent: true, opacity: 0.08, side: THREE.DoubleSide })
-    );
-    const hit2 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 0.9), new THREE.MeshBasicMaterial({ visible: false }));
-    hit2.userData.artifactIdx = 2;
-    clickableMeshes.push(hit2);
-    art2Float.add(portalArch, innerHalo, arucoCube, hit2);
-    art2.add(art2Float);
-    scene.add(art2);
-    artifacts.push({ group: art2, floatGroup: art2Float, extra: [arucoCube], baseY: 0.1, hoverAmt: 0, color: new THREE.Color('#f59e0b') });
-
-    // ==========================================================
-    // ACT 4: THE ENGINE ROOM (z = -62)
-    // ==========================================================
-    const act4Group = new THREE.Group();
-    act4Group.position.set(0, -1.7, -62);
-    scene.add(act4Group);
-
-    const engineLayers = [];
-    const layerColors = ['#e64749', '#38bdf8', '#a78bfa', '#f59e0b'];
-    for (let i = 0; i < 4; i++) {
-        const lg = new THREE.Group();
-        const yPos = 1.45 - i * 0.92;
-        lg.position.y = yPos;
-
-        const plateMat = new THREE.MeshPhysicalMaterial({
-            color: '#111521',
-            roughness: 0.14,
-            metalness: 0.25,
-            transmission: 0.65,
-            thickness: 0.4,
-            transparent: true,
-            opacity: 0.85,
-            emissive: new THREE.Color(layerColors[i]),
-            emissiveIntensity: 0.12
-        });
-        const plate = new THREE.Mesh(new THREE.CylinderGeometry(2.35 - i * 0.14, 2.35 - i * 0.14, 0.08, 8), plateMat);
-
-        const ringMat = new THREE.MeshBasicMaterial({ color: layerColors[i], transparent: true, opacity: 0.72 });
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(2.58 - i * 0.14, 0.02, 12, 64), ringMat);
-        ring.rotation.x = Math.PI / 2;
-
-        // Orbiting neural nodes
-        const nodes = new THREE.Group();
-        const nodeMat = new THREE.MeshBasicMaterial({ color: layerColors[i] });
-        for (let n = 0; n < 6; n++) {
-            const a = (n / 6) * Math.PI * 2;
-            const r = 2.58 - i * 0.14;
-            const dot = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), nodeMat);
-            dot.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
-            nodes.add(dot);
-        }
-
-        lg.add(plate, ring, nodes);
-        act4Group.add(lg);
-        engineLayers.push({ group: lg, plateMat, ringMat, baseY: yPos, speed: (i % 2 === 0 ? 1 : -1) * (0.24 + i * 0.06) });
+        composer.addPass(filmPass);
+    } catch (e) {
+        console.warn('Direct WebGL active:', e);
     }
 
-    // Volumetric God-Ray Cone from above
-    const godRayMat = new THREE.ShaderMaterial({
+    // Collections for Hold-to-X-Ray Stripping
+    const xrayWireTargets = [];
+    const colliderGroup = new THREE.Group();
+    colliderGroup.visible = false;
+    scene.add(colliderGroup);
+
+    const registerCollider = (mesh, color = '#e64749') => {
+        mesh.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(mesh);
+        const helper = new THREE.Box3Helper(box, new THREE.Color(color));
+        colliderGroup.add(helper);
+    };
+
+    // Global Lighting
+    scene.add(new THREE.AmbientLight('#8da2c8', 0.28));
+    const keyDir = new THREE.DirectionalLight('#ffffff', 1.2);
+    keyDir.position.set(6, 12, 8);
+    scene.add(keyDir);
+
+    // =========================================================================
+    // ACT 1: THE SINGULARITY & GRAVITY WELL (z = 0)
+    // =========================================================================
+    const act1Group = new THREE.Group();
+    scene.add(act1Group);
+
+    // Liquid-Mercury Black Hole Core
+    const coreUniforms = {
+        uTime: { value: 0 },
+        uXray: { value: 0 }
+    };
+    const coreMat = new THREE.ShaderMaterial({
+        uniforms: coreUniforms,
+        vertexShader: /* glsl */ `
+      uniform float uTime;
+      varying vec3 vNormal;
+      varying vec3 vWorldPos;
+      varying float vDisp;
+      void main() {
+        float w = sin(position.x * 3.8 + uTime * 1.4) * cos(position.y * 3.4 - uTime * 1.1) * sin(position.z * 3.6 + uTime);
+        vec3 p = position + normal * (w * 0.075);
+        vDisp = w;
+        vec4 wp = modelMatrix * vec4(p, 1.0);
+        vWorldPos = wp.xyz;
+        vNormal = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+        fragmentShader: /* glsl */ `
+      uniform float uXray;
+      varying vec3 vNormal;
+      varying vec3 vWorldPos;
+      varying float vDisp;
+      void main() {
+        vec3 N = normalize(vNormal);
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        float ndv = max(dot(N, V), 0.0);
+        float fresnel = pow(1.0 - ndv, 3.2);
+        vec3 rim = mix(vec3(0.902, 0.278, 0.286), vec3(0.98, 0.68, 0.22), smoothstep(-0.6, 0.7, vDisp));
+        vec3 col = vec3(0.006, 0.006, 0.009) + rim * fresnel * 2.4;
+        col += smoothstep(0.88, 0.99, fresnel) * vec3(1.0, 0.85, 0.75) * 1.1;
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
+    });
+    const blackHole = new THREE.Mesh(new THREE.IcosahedronGeometry(1.18, 4), coreMat);
+    act1Group.add(blackHole);
+    xrayWireTargets.push(coreMat);
+
+    // GPU-Computed Curl-Noise Accretion Vortex Particles + Cursor Gravity Magnet
+    const pCount = GPU.particles;
+    const pPos = new Float32Array(pCount * 3);
+    const pSeed = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+        const r = 1.45 + Math.pow(Math.random(), 1.6) * 5.8;
+        const angle = Math.random() * Math.PI * 2;
+        const y = (Math.random() - 0.5) * (0.4 + r * 0.34);
+        pPos[i * 3] = r;
+        pPos[i * 3 + 1] = angle;
+        pPos[i * 3 + 2] = y;
+        pSeed[i * 3] = Math.random();
+        pSeed[i * 3 + 1] = 0.3 + Math.random() * 0.9;
+        pSeed[i * 3 + 2] = Math.random() * Math.PI * 2;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    pGeo.setAttribute('aSeed', new THREE.BufferAttribute(pSeed, 3));
+
+    const pUniforms = {
+        uTime: { value: 0 },
+        uCursor: { value: new THREE.Vector3(0, 0, 0) },
+        uStretch: { value: 0 },
+        uOpen: { value: 0 },
+        uXray: { value: 0 },
+        uPixelRatio: { value: GPU.dpr }
+    };
+
+    const pMat = new THREE.ShaderMaterial({
+        uniforms: pUniforms,
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        side: THREE.DoubleSide,
+        vertexShader: /* glsl */ `
+      attribute vec3 aSeed;
+      uniform float uTime;
+      uniform vec3 uCursor;
+      uniform float uStretch;
+      uniform float uOpen;
+      uniform float uPixelRatio;
+      varying float vMix;
+      varying float vAlpha;
+
+      void main() {
+        float r = position.x + uOpen * 4.8;
+        float speed = (0.35 / max(r * 0.45, 0.35)) * aSeed.y;
+        float angle = position.y + uTime * speed;
+
+        vec3 pos = vec3(cos(angle) * r, position.z, sin(angle) * r);
+
+        // Curl-like organic fluid displacement
+        float t = uTime * 0.7 + aSeed.z;
+        pos.x += sin(pos.y * 1.8 + t) * 0.24;
+        pos.y += cos(pos.x * 1.4 - t) * 0.24;
+        pos.z += sin(pos.x * 1.2 + t * 0.8) * 0.24;
+
+        // Cursor Gravity Magnet attraction + swirl snap
+        vec3 toCur = uCursor - pos;
+        float d = length(toCur);
+        float pull = exp(-d * 0.48) * 1.55;
+        vec3 tangent = normalize(cross(toCur, vec3(0.0, 0.0, 1.0)) + vec3(0.001));
+        pos += (normalize(toCur + 0.001) * pull * 0.65 + tangent * pull * 0.55) * (1.0 - uOpen);
+
+        // Velocity time-dilation stretch along Z
+        pos.z -= uStretch * (1.2 + aSeed.x * 3.8);
+
+        vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = clamp((10.5 * aSeed.y + uStretch * 8.0) * uPixelRatio / max(-mv.z, 1.0), 1.0, 6.5);
+        vMix = clamp((r - 1.4) / 4.2, 0.0, 1.0);
+        vAlpha = smoothstep(8.5, 1.8, r) * (0.45 + 0.55 * aSeed.x);
+      }
+    `,
+        fragmentShader: /* glsl */ `
+      uniform float uXray;
+      varying float vMix;
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        if (d > 0.5) discard;
+        float soft = pow(1.0 - d * 2.0, 1.7);
+        vec3 innerCol = vec3(1.0, 0.72, 0.34);
+        vec3 midCol = vec3(0.902, 0.278, 0.286);
+        vec3 outerCol = vec3(0.45, 0.58, 0.85);
+        vec3 col = mix(innerCol, midCol, smoothstep(0.0, 0.45, vMix));
+        col = mix(col, outerCol, smoothstep(0.45, 1.0, vMix));
+        col = mix(col, vec3(0.95, 0.28, 0.3), uXray);
+        gl_FragColor = vec4(col, soft * vAlpha * 0.85);
+      }
+    `
+    });
+    const vortexParticles = new THREE.Points(pGeo, pMat);
+    act1Group.add(vortexParticles);
+
+    const coreLight = new THREE.PointLight('#e64749', 6, 18);
+    act1Group.add(coreLight);
+
+    // =========================================================================
+    // ACT 2: THE LIDAR MIND PALACE (z = -24)
+    // =========================================================================
+    const act2Group = new THREE.Group();
+    act2Group.position.set(0, 0, -24);
+    scene.add(act2Group);
+
+    const lidarUniforms = {
+        uOrigin: { value: new THREE.Vector3(0, 0, -14) },
+        uRadius: { value: 0 },
+        uXray: { value: 0 }
+    };
+
+    // Custom LiDAR Reconstruction Shader Material for Brutalist Hall
+    const makeLidarHallMat = (baseHex) =>
+        new THREE.ShaderMaterial({
+            uniforms: {
+                uOrigin: lidarUniforms.uOrigin,
+                uRadius: lidarUniforms.uRadius,
+                uXray: lidarUniforms.uXray,
+                uBase: { value: new THREE.Color(baseHex) }
+            },
+            vertexShader: /* glsl */ `
+        varying vec3 vWorldPos;
+        varying vec3 vNormal;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          vNormal = normalize(mat3(modelMatrix) * normal);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+            fragmentShader: /* glsl */ `
+        uniform vec3 uOrigin;
+        uniform float uRadius;
+        uniform float uXray;
+        uniform vec3 uBase;
+        varying vec3 vWorldPos;
+        varying vec3 vNormal;
+
+        void main() {
+          float dist = length(vWorldPos - uOrigin);
+          float revealed = 1.0 - smoothstep(uRadius - 1.2, uRadius + 0.4, dist);
+          float ring = exp(-pow(dist - uRadius, 2.0) * 1.4) * step(0.1, uRadius);
+
+          // Procedural crisp architectural grid + LiDAR scan dots
+          vec3 g = abs(fract(vWorldPos * 0.65 - 0.5) - 0.5);
+          float gridLine = 1.0 - smoothstep(0.015, 0.04, min(min(g.x, g.y), g.z));
+
+          vec3 N = normalize(vNormal);
+          float light = max(dot(N, normalize(vec3(0.3, 0.8, 0.5))), 0.0) * 0.7 + 0.16;
+
+          vec3 solid = uBase * light + vec3(0.08, 0.1, 0.14) * gridLine * 0.5;
+          vec3 laserCol = vec3(0.902, 0.278, 0.286);
+
+          vec3 col = solid * revealed;
+          col += laserCol * (ring * 1.65 + gridLine * ring * 1.2);
+          col = mix(col, laserCol * (gridLine * 1.25 + 0.12), uXray);
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+        });
+
+    const hallFloorMat = makeLidarHallMat('#0a0b0f');
+    const hallFloor = new THREE.Mesh(new THREE.PlaneGeometry(34, 40), hallFloorMat);
+    hallFloor.rotation.x = -Math.PI / 2;
+    hallFloor.position.y = -2.8;
+    act2Group.add(hallFloor);
+    xrayWireTargets.push(hallFloorMat);
+
+    // Brutalist Ribs / Colonnade
+    const ribMat = makeLidarHallMat('#101218');
+    xrayWireTargets.push(ribMat);
+    for (let i = 0; i < 6; i++) {
+        const zPos = 10 - i * 4.4;
+        const colL = new THREE.Mesh(new THREE.BoxGeometry(0.9, 9.5, 0.9), ribMat);
+        colL.position.set(-7.6, 1.9, zPos);
+        const colR = colL.clone();
+        colR.position.x = 7.6;
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(16.2, 0.7, 0.9), ribMat);
+        beam.position.set(0, 6.4, zPos);
+        act2Group.add(colL, colR, beam);
+    }
+
+    // 3 Giant Diegetic Engraved Monolith Pillars (Precision, Systems, Execution)
+    const monolithSpecs = [
+        {
+            pos: [-3.4, 0.4, 3.8],
+            rotY: 0.28,
+            tex: makeMonolithTexture('PILLAR 01 // PRECISION', 'PRECISION', ['JEE Mains April 2025', 'Jumped from 81st percentile', 'in Jan to 99.10 percentile.', '8.5 CGPA · B.Tech AI & DS.'], '99.10')
+        },
+        {
+            pos: [3.5, 0.4, -0.8],
+            rotY: -0.32,
+            tex: makeMonolithTexture('PILLAR 02 // SYSTEMS', 'SYSTEMS', ['Offline-first engineering.', 'Former AI-ML Intern at', 'Armedu. Computer vision,', 'local Ollama & clean UX.'], '8.5')
+        },
+        {
+            pos: [-2.8, 0.4, -5.6],
+            rotY: 0.24,
+            tex: makeMonolithTexture('PILLAR 03 // EXECUTION', 'EXECUTION', ['3x Hackathon Winner.', 'Team Javitron Racing &', 'SAEINDIA SUPRA 2026.', 'GDG · NVIDIA 6G Member.'], '3x')
+        }
+    ];
+
+    const monolithPositionsWorld = [];
+    monolithSpecs.forEach((m) => {
+        const group = new THREE.Group();
+        group.position.set(...m.pos);
+        group.rotation.y = m.rotY;
+
+        const slabMat = new THREE.MeshStandardMaterial({ color: '#090a0e', roughness: 0.25, metalness: 0.8 });
+        xrayWireTargets.push(slabMat);
+        const slab = new THREE.Mesh(new THREE.BoxGeometry(2.6, 4.6, 0.42), slabMat);
+        const faceMat = new THREE.MeshBasicMaterial({ map: m.tex });
+        const face = new THREE.Mesh(new THREE.PlaneGeometry(2.44, 4.35), faceMat);
+        face.position.z = 0.22;
+
+        const rim = new THREE.LineSegments(
+            new THREE.EdgesGeometry(new THREE.BoxGeometry(2.64, 4.64, 0.45)),
+            new THREE.LineBasicMaterial({ color: '#e64749', transparent: true, opacity: 0.45 })
+        );
+        group.add(slab, face, rim);
+        act2Group.add(group);
+        registerCollider(slab, '#e64749');
+        monolithPositionsWorld.push(new THREE.Vector3(m.pos[0], m.pos[1], -24 + m.pos[2]));
+    });
+
+    // =========================================================================
+    // ACT 3: NON-EUCLIDEAN DIMENSIONAL RIFTS (Real RenderTarget Portals!)
+    // =========================================================================
+    const portalWorldPositions = [
+        new THREE.Vector3(-2.6, 0.3, -46),
+        new THREE.Vector3(2.6, 0.3, -57),
+        new THREE.Vector3(-2.4, 0.3, -68)
+    ];
+
+    const rtW = Math.max(256, Math.floor(window.innerWidth * GPU.dpr * GPU.portalScale));
+    const rtH = Math.max(256, Math.floor(window.innerHeight * GPU.dpr * GPU.portalScale));
+
+    const portalRTs = [];
+    const portalScenes = [];
+    const portalAnimators = [];
+    const portalHitMeshes = [];
+
+    // Build 3 independent mini 3D worlds anchored at each portal's exact world position
+    const buildRiftWorld = (idx, anchor) => {
+        const pScene = new THREE.Scene();
+        const bgCols = ['#140507', '#04101a', '#160d04'];
+        pScene.background = new THREE.Color(bgCols[idx]);
+        pScene.fog = new THREE.FogExp2(bgCols[idx], 0.045);
+        pScene.add(new THREE.AmbientLight('#ffffff', 0.5));
+
+        const root = new THREE.Group();
+        root.position.copy(anchor);
+        pScene.add(root);
+
+        const pLight = new THREE.PointLight(RIFTS[idx].color, 10, 26);
+        pLight.position.set(0, 3, -3);
+        root.add(pLight);
+
+        // Infinite floor grid inside portal
+        const grid = new THREE.GridHelper(32, 24, RIFTS[idx].color, '#222633');
+        grid.position.set(0, -2.1, -6);
+        root.add(grid);
+
+        if (idx === 0) {
+            // RIFT 0: CabinSpect Industrial Hardware Rack + Crimson Scanner
+            const rack = new THREE.Group();
+            rack.position.set(0, 0, -5.5);
+            const chassis = new THREE.Mesh(
+                new THREE.BoxGeometry(2.8, 3.6, 1.2),
+                new THREE.MeshStandardMaterial({ color: '#14151c', roughness: 0.3, metalness: 0.85 })
+            );
+            rack.add(chassis);
+            for (let r = 0; r < 4; r++) {
+                for (let c = 0; c < 3; c++) {
+                    const fault = r === 1 && c === 2;
+                    const mod = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.65, 0.55, 0.25),
+                        new THREE.MeshStandardMaterial({
+                            color: fault ? '#e64749' : '#1e2430',
+                            emissive: fault ? '#e64749' : '#38bdf8',
+                            emissiveIntensity: fault ? 1.5 : 0.25
+                        })
+                    );
+                    mod.position.set(-0.8 + c * 0.8, 1.1 - r * 0.75, 0.65);
+                    rack.add(mod);
+                }
+            }
+            const laserBar = new THREE.Mesh(
+                new THREE.BoxGeometry(3.4, 0.05, 0.05),
+                new THREE.MeshBasicMaterial({ color: '#e64749' })
+            );
+            laserBar.position.set(0, 0, 0.95);
+            rack.add(laserBar);
+            root.add(rack);
+            portalAnimators.push((t) => {
+                rack.rotation.y = Math.sin(t * 0.5) * 0.35;
+                laserBar.position.y = Math.sin(t * 1.8) * 1.55;
+            });
+        } else if (idx === 1) {
+            // RIFT 1: NETRA-AI Live Surveillance Radar Core + Detection Boxes
+            const radar = new THREE.Group();
+            radar.position.set(0, 0.2, -5.8);
+            const eye = new THREE.Mesh(
+                new THREE.IcosahedronGeometry(1.05, 1),
+                new THREE.MeshStandardMaterial({ color: '#0c273b', emissive: '#38bdf8', emissiveIntensity: 0.7, wireframe: true })
+            );
+            const ringA = new THREE.Mesh(
+                new THREE.TorusGeometry(1.75, 0.04, 12, 64),
+                new THREE.MeshBasicMaterial({ color: '#38bdf8' })
+            );
+            const ringB = new THREE.Mesh(
+                new THREE.TorusGeometry(2.15, 0.025, 12, 64),
+                new THREE.MeshBasicMaterial({ color: '#e64749' })
+            );
+            ringB.rotation.x = Math.PI / 2.2;
+            radar.add(eye, ringA, ringB);
+
+            // Orbiting bounding boxes
+            const bboxes = [];
+            for (let b = 0; b < 5; b++) {
+                const bb = new THREE.LineSegments(
+                    new THREE.EdgesGeometry(new THREE.BoxGeometry(0.65, 0.65, 0.65)),
+                    new THREE.LineBasicMaterial({ color: b === 0 ? '#e64749' : '#38bdf8' })
+                );
+                radar.add(bb);
+                bboxes.push(bb);
+            }
+            root.add(radar);
+            portalAnimators.push((t) => {
+                eye.rotation.y = t * 0.6;
+                ringA.rotation.z = t * 0.5;
+                ringB.rotation.y = -t * 0.7;
+                bboxes.forEach((bb, b) => {
+                    const a = t * 0.6 + (b / 5) * Math.PI * 2;
+                    bb.position.set(Math.cos(a) * 2.5, Math.sin(t + b) * 0.9, Math.sin(a) * 1.5);
+                    bb.rotation.x = t * 0.4;
+                });
+            });
+        } else {
+            // RIFT 2: Tattva Hardware Scale + Glowing ArUco Fiducial Sculpture
+            const rig = new THREE.Group();
+            rig.position.set(0, 0, -5.6);
+            const scaleBase = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.9, 2.1, 0.25, 32),
+                new THREE.MeshStandardMaterial({ color: '#181410', roughness: 0.25, metalness: 0.85 })
+            );
+            scaleBase.position.y = -1.45;
+            const cube = new THREE.Mesh(
+                new THREE.BoxGeometry(1.35, 1.35, 1.35),
+                new THREE.MeshStandardMaterial({ color: '#1a1510', emissive: '#f59e0b', emissiveIntensity: 0.35, roughness: 0.2, metalness: 0.6 })
+            );
+            const caliper = new THREE.LineSegments(
+                new THREE.EdgesGeometry(new THREE.BoxGeometry(2.05, 2.05, 2.05)),
+                new THREE.LineBasicMaterial({ color: '#f59e0b' })
+            );
+            rig.add(scaleBase, cube, caliper);
+            root.add(rig);
+            portalAnimators.push((t) => {
+                cube.rotation.y = t * 0.75;
+                cube.rotation.x = t * 0.42;
+                cube.position.y = Math.sin(t * 1.6) * 0.22;
+                caliper.rotation.y = -t * 0.25;
+            });
+        }
+        return pScene;
+    };
+
+    const portalFrameUniformsList = [];
+    portalWorldPositions.forEach((pos, idx) => {
+        const rt = new THREE.WebGLRenderTarget(rtW, rtH, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+        portalRTs.push(rt);
+        portalScenes.push(buildRiftWorld(idx, pos));
+
+        const frameGroup = new THREE.Group();
+        frameGroup.position.copy(pos);
+        frameGroup.rotation.y = idx === 1 ? -0.18 : 0.18;
+
+        // Obsidian outer arch frame
+        const frameMat = new THREE.MeshStandardMaterial({ color: '#09090d', roughness: 0.18, metalness: 0.9 });
+        xrayWireTargets.push(frameMat);
+        const frameRim = new THREE.Mesh(new THREE.BoxGeometry(3.55, 5.15, 0.26), frameMat);
+        const glowEdge = new THREE.LineSegments(
+            new THREE.EdgesGeometry(new THREE.BoxGeometry(3.6, 5.2, 0.3)),
+            new THREE.LineBasicMaterial({ color: RIFTS[idx].color })
+        );
+
+        // Non-Euclidean Screen-Space UV Stencil Portal Surface
+        const pUni = {
+            tPortal: { value: rt.texture },
+            uDrawRes: { value: new THREE.Vector2(window.innerWidth * GPU.dpr, window.innerHeight * GPU.dpr) },
+            uAccent: { value: new THREE.Color(RIFTS[idx].color) },
+            uTime: { value: 0 }
+        };
+        portalFrameUniformsList.push(pUni);
+
+        const portalSurface = new THREE.Mesh(
+            new THREE.PlaneGeometry(3.22, 4.82),
+            new THREE.ShaderMaterial({
+                uniforms: pUni,
+                vertexShader: /* glsl */ `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+                fragmentShader: /* glsl */ `
+          uniform sampler2D tPortal;
+          uniform vec2 uDrawRes;
+          uniform vec3 uAccent;
+          uniform float uTime;
+          varying vec2 vUv;
+          void main() {
+            vec2 sUv = gl_FragCoord.xy / uDrawRes;
+            vec3 col = texture2D(tPortal, clamp(sUv, 0.002, 0.998)).rgb;
+            float edge = min(min(vUv.x, 1.0 - vUv.x), min(vUv.y, 1.0 - vUv.y));
+            float rimGlow = (1.0 - smoothstep(0.0, 0.045, edge)) * (0.75 + 0.25 * sin(uTime * 3.0));
+            col += uAccent * rimGlow * 1.1;
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+            })
+        );
+        portalSurface.position.z = 0.14;
+        portalSurface.userData.riftIdx = idx;
+        portalHitMeshes.push(portalSurface);
+
+        frameGroup.add(frameRim, glowEdge, portalSurface);
+        scene.add(frameGroup);
+        registerCollider(frameRim, RIFTS[idx].color);
+    });
+
+    // =========================================================================
+    // ACT 4: THE EXPLODED ENGINE (z = -90)
+    // =========================================================================
+    const act4Group = new THREE.Group();
+    act4Group.position.set(0, 0.25, -90);
+    scene.add(act4Group);
+
+    const engineOrbit = new THREE.Group();
+    act4Group.add(engineOrbit);
+
+    const engineLayerColors = ['#e64749', '#38bdf8', '#a78bfa', '#f59e0b'];
+    const engineLayers = [];
+
+    for (let i = 0; i < 4; i++) {
+        const lg = new THREE.Group();
+        const radius = 1.15 + i * 0.58;
+
+        const ringMat = new THREE.MeshPhysicalMaterial({
+            color: '#11131a',
+            roughness: 0.16,
+            metalness: 0.85,
+            emissive: new THREE.Color(engineLayerColors[i]),
+            emissiveIntensity: 0.22,
+            transparent: true,
+            opacity: 0.95
+        });
+        xrayWireTargets.push(ringMat);
+
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.075, 16, 64), ringMat);
+        ring.rotation.x = Math.PI / 2;
+
+        const plateMat = new THREE.MeshPhysicalMaterial({
+            color: '#0e1118',
+            roughness: 0.12,
+            metalness: 0.25,
+            transmission: 0.55,
+            transparent: true,
+            opacity: 0.72
+        });
+        const plate = new THREE.Mesh(new THREE.CylinderGeometry(radius - 0.14, radius - 0.14, 0.06, 8), plateMat);
+
+        // Fiber-optic nodes + vertical data pulses
+        const nodes = new THREE.Group();
+        const nMat = new THREE.MeshBasicMaterial({ color: engineLayerColors[i] });
+        for (let k = 0; k < 8; k++) {
+            const a = (k / 8) * Math.PI * 2;
+            const dot = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), nMat);
+            dot.position.set(Math.cos(a) * radius, 0, Math.sin(a) * radius);
+            nodes.add(dot);
+        }
+
+        lg.add(ring, plate, nodes);
+        engineOrbit.add(lg);
+        engineLayers.push({ group: lg, ringMat, plateMat, baseOffset: (1.5 - i) * 1.05, speed: (i % 2 === 0 ? 1 : -1) * (0.35 + i * 0.1) });
+    }
+
+    // Fiber-optic central spine
+    const spine = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.06, 0.06, 4.6, 12),
+        new THREE.MeshBasicMaterial({ color: '#e64749', transparent: true, opacity: 0.7 })
+    );
+    engineOrbit.add(spine);
+
+    const engineLight = new THREE.PointLight('#e64749', 7, 22);
+    engineLight.position.set(2, 4, 3);
+    act4Group.add(engineLight);
+    registerCollider(spine, '#38bdf8');
+
+    // =========================================================================
+    // ACT 5: THE MIRROR HORIZON & ECLIPSE + KEYSTROKE WATER RIPPLES (z = -124)
+    // =========================================================================
+    const act5Group = new THREE.Group();
+    act5Group.position.set(0, 0, -124);
+    scene.add(act5Group);
+
+    const waterUniforms = {
+        uTime: { value: 0 },
+        uRipples: { value: ripples },
+        uBeam: { value: 0 }
+    };
+
+    // Black Mirror Water with Dynamic Keystroke Ripples + Eclipse Reflection
+    const waterMat = new THREE.ShaderMaterial({
+        uniforms: waterUniforms,
         vertexShader: /* glsl */ `
       varying vec2 vUv;
       void main() {
@@ -818,39 +1100,50 @@ const start3D = async () => {
       }
     `,
         fragmentShader: /* glsl */ `
+      uniform float uTime;
+      uniform vec4 uRipples[${MAX_RIPPLES}];
+      uniform float uBeam;
       varying vec2 vUv;
+
       void main() {
-        float fadeY = smoothstep(0.0, 0.85, vUv.y) * (1.0 - smoothstep(0.85, 1.0, vUv.y));
-        float streak = 0.65 + 0.35 * sin(vUv.x * 38.0);
-        gl_FragColor = vec4(vec3(0.55, 0.74, 1.0) * streak, fadeY * 0.12);
+        vec2 uv = vUv;
+        float rSum = 0.0;
+        for (int i = 0; i < ${MAX_RIPPLES}; i++) {
+          vec4 rp = uRipples[i];
+          float age = uTime - rp.z;
+          if (age > 0.0 && age < 4.0) {
+            float d = length((uv - rp.xy) * vec2(1.6, 1.0));
+            float wave = sin((d - age * 0.28) * 95.0) * exp(-abs(d - age * 0.28) * 16.0) * (1.0 - age / 4.0);
+            rSum += wave * rp.w;
+          }
+        }
+
+        // Subtle ambient micro-wave + eclipse reflection trail
+        float micro = sin(uv.y * 110.0 - uTime * 1.4 + uv.x * 16.0) * 0.004;
+        float distX = abs(uv.x - 0.5 + rSum * 0.06 + micro);
+        float coronaRefl = exp(-distX * (10.0 + (1.0 - uv.y) * 14.0)) * smoothstep(0.15, 0.95, uv.y);
+
+        vec3 col = vec3(0.012, 0.012, 0.016);
+        col += vec3(0.902, 0.278, 0.286) * (coronaRefl * 0.95 + abs(rSum) * 0.85);
+        col += vec3(1.0, 0.72, 0.42) * coronaRefl * (0.25 + uBeam * 1.2);
+        col += vec3(0.95, 0.42, 0.44) * max(rSum, 0.0) * 1.4;
+
+        gl_FragColor = vec4(col, 1.0);
       }
     `
     });
-    const godRay = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 4.6, 12, 32, 1, true), godRayMat);
-    godRay.position.y = 3.2;
-    act4Group.add(godRay);
+    const mirrorWater = new THREE.Mesh(new THREE.PlaneGeometry(110, 66), waterMat);
+    mirrorWater.rotation.x = -Math.PI / 2;
+    mirrorWater.position.set(0, -1.9, 6);
+    act5Group.add(mirrorWater);
+    xrayWireTargets.push(waterMat);
 
-    const engineLight = new THREE.PointLight('#7dd3fc', 6, 20);
-    engineLight.position.set(0, 5.5, 0);
-    act4Group.add(engineLight);
-
-    // ==========================================================
-    // ACT 5: THE HORIZON (z = -92)
-    // ==========================================================
-    const act5Group = new THREE.Group();
-    act5Group.position.set(0, 0, -92);
-    scene.add(act5Group);
-
-    const horizonUniforms = {
-        uTime: { value: 0 },
-        uBoost: { value: 0 }
-    };
-
-    // Golden-Hour Sky Backdrop Dome
-    const skyPlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(110, 48),
+    // Iconic Minimal Crimson Eclipse on the Horizon
+    const eclipsePlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 24),
         new THREE.ShaderMaterial({
-            uniforms: horizonUniforms,
+            uniforms: { uTime: waterUniforms.uTime, uBeam: waterUniforms.uBeam },
+            transparent: true,
             depthWrite: false,
             vertexShader: /* glsl */ `
         varying vec2 vUv;
@@ -860,104 +1153,63 @@ const start3D = async () => {
         }
       `,
             fragmentShader: /* glsl */ `
-        uniform float uBoost;
-        varying vec2 vUv;
-        void main() {
-          vec2 p = vUv - vec2(0.5, 0.28);
-          p.x *= 2.1;
-          float sun = exp(-length(p) * (4.2 - uBoost * 0.9));
-          float core = smoothstep(0.18, 0.08, length(p));
-          vec3 topCol = vec3(0.05, 0.06, 0.12);
-          vec3 midCol = vec3(0.28, 0.14, 0.16);
-          vec3 lowCol = vec3(0.95, 0.52, 0.22);
-          vec3 sky = mix(lowCol, midCol, smoothstep(0.18, 0.55, vUv.y));
-          sky = mix(sky, topCol, smoothstep(0.45, 0.95, vUv.y));
-          sky += sun * vec3(1.0, 0.68, 0.32) * (0.95 + uBoost * 0.55);
-          sky += core * vec3(1.0, 0.92, 0.78) * (1.2 + uBoost * 0.5);
-          gl_FragColor = vec4(sky, 1.0);
-        }
-      `
-        })
-    );
-    skyPlane.position.set(0, 12, -24);
-    act5Group.add(skyPlane);
-
-    // Calm Reflective Golden Water Shader
-    const waterPlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(110, 62, 1, 1),
-        new THREE.ShaderMaterial({
-            uniforms: horizonUniforms,
-            vertexShader: /* glsl */ `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-            fragmentShader: /* glsl */ `
         uniform float uTime;
-        uniform float uBoost;
+        uniform float uBeam;
         varying vec2 vUv;
         void main() {
-          vec2 uv = vUv;
-          float ripple = sin(uv.y * 95.0 - uTime * 2.1 + sin(uv.x * 28.0) * 1.4) * 0.5 + 0.5;
-          float ripple2 = sin(uv.y * 160.0 + uTime * 1.4 + uv.x * 20.0) * 0.5 + 0.5;
-          float wave = ripple * 0.65 + ripple2 * 0.35;
-
-          float centerPath = exp(-pow((uv.x - 0.5) * (6.2 + (1.0 - uv.y) * 5.0), 2.0));
-          float shimmer = centerPath * (0.35 + wave * 0.95) * (0.85 + uBoost * 0.55);
-
-          vec3 baseWater = mix(vec3(0.03, 0.03, 0.05), vec3(0.18, 0.09, 0.08), smoothstep(0.1, 0.95, uv.y));
-          vec3 col = baseWater + shimmer * vec3(1.0, 0.66, 0.32);
-          col += smoothstep(0.75, 1.0, uv.y) * vec3(0.75, 0.38, 0.18) * 0.45;
-          gl_FragColor = vec4(col, 1.0);
+          vec2 p = (vUv - 0.5) * 2.0;
+          float r = length(p);
+          float disc = smoothstep(0.365, 0.352, r);
+          float corona = exp(-abs(r - 0.365) * 22.0) * (1.35 + uBeam * 1.4);
+          float halo = exp(-max(r - 0.36, 0.0) * 4.2) * (0.45 + uBeam * 0.7);
+          float flicker = 0.94 + 0.06 * sin(atan(p.y, p.x) * 8.0 + uTime * 2.0);
+          vec3 glowCol = vec3(0.902, 0.278, 0.286) * (corona + halo) * flicker + vec3(1.0, 0.86, 0.75) * pow(max(corona, 0.0), 2.4) * 0.5;
+          vec3 col = mix(glowCol, vec3(0.0, 0.0, 0.0), disc);
+          float alpha = clamp(disc + corona + halo, 0.0, 1.0);
+          gl_FragColor = vec4(col, alpha);
         }
       `
         })
     );
-    waterPlane.rotation.x = -Math.PI / 2;
-    waterPlane.position.set(0, -1.65, 6);
-    act5Group.add(waterPlane);
+    eclipsePlane.position.set(0, 4.6, -24);
+    act5Group.add(eclipsePlane);
 
-    // Floating Horizon Monoliths
-    const monolithMat = new THREE.MeshStandardMaterial({ color: '#0c0b10', roughness: 0.25, metalness: 0.78 });
-    const horizonMonoliths = [
-        { x: -6.5, y: 0.9, z: -2, sx: 1.1, sy: 4.4, sz: 1.1 },
-        { x: 6.8, y: 1.2, z: -4, sx: 1.3, sy: 5.2, sz: 1.3 },
-        { x: -11.5, y: 0.5, z: -10, sx: 1.8, sy: 3.4, sz: 1.8 },
-        { x: 11.2, y: 0.7, z: -11, sx: 1.6, sy: 3.8, sz: 1.6 }
-    ].map((m) => {
-        const mesh = new THREE.Mesh(new THREE.BoxGeometry(m.sx, m.sy, m.sz), monolithMat);
-        mesh.position.set(m.x, m.y, m.z);
-        act5Group.add(mesh);
-        return { mesh, baseY: m.y };
+    // Send Signal Vertical Light Beam
+    const beamMat = new THREE.MeshBasicMaterial({
+        color: '#e64749',
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
     });
+    const signalBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.45, 42, 24, 1, true), beamMat);
+    signalBeam.position.set(0, 19, -4);
+    act5Group.add(signalBeam);
 
-    const sunLight = new THREE.PointLight('#ff9a3c', 8, 50);
-    sunLight.position.set(0, 5, -14);
-    act5Group.add(sunLight);
-
-    // ==========================================================
-    // CAMERA RAIL KEYFRAMES (Smooth 5-Act Choreography)
-    // ==========================================================
-    const KEYFRAMES = [
-        { p: 0.00, pos: new THREE.Vector3(0, 0.25, 8.6), look: new THREE.Vector3(0, 0.0, 0) },
-        { p: 0.17, pos: new THREE.Vector3(0, 0.0, 4.15), look: new THREE.Vector3(0, 0.0, 0) },
-        { p: 0.25, pos: new THREE.Vector3(6.4, 1.35, -6.5), look: new THREE.Vector3(0, 0.0, -15) },
-        { p: 0.35, pos: new THREE.Vector3(0.0, 0.9, -8.3), look: new THREE.Vector3(0.6, 0.0, -15) },
-        { p: 0.43, pos: new THREE.Vector3(-1.35, 0.35, -20.8), look: new THREE.Vector3(1.1, 0.1, -26) },
-        { p: 0.55, pos: new THREE.Vector3(1.35, 0.35, -30.8), look: new THREE.Vector3(-1.1, 0.1, -36) },
-        { p: 0.67, pos: new THREE.Vector3(-1.35, 0.35, -40.8), look: new THREE.Vector3(1.1, 0.1, -46) },
-        { p: 0.75, pos: new THREE.Vector3(0.0, 7.6, -54.8), look: new THREE.Vector3(0, -1.7, -62) },
-        { p: 0.84, pos: new THREE.Vector3(0.0, -1.2, -53.6), look: new THREE.Vector3(0, -1.7, -62) },
-        { p: 0.91, pos: new THREE.Vector3(0.0, 1.25, -75.0), look: new THREE.Vector3(0, 0.9, -98) },
-        { p: 1.00, pos: new THREE.Vector3(0.0, 1.95, -69.5), look: new THREE.Vector3(0, 1.0, -104) }
+    // =========================================================================
+    // CONTINUOUS ONE-TAKE CAMERA RAIL (Acts 1 -> 6 + Infinite Recursion Pullback)
+    // =========================================================================
+    const RAIL = [
+        { p: 0.00, pos: new THREE.Vector3(0, 0.25, 8.6), look: new THREE.Vector3(0, 0, 0) },
+        { p: 0.11, pos: new THREE.Vector3(0, 0.0, 3.1), look: new THREE.Vector3(0, 0, 0) },
+        { p: 0.16, pos: new THREE.Vector3(0, -1.6, -12.5), look: new THREE.Vector3(0, 0.2, -24) },
+        { p: 0.25, pos: new THREE.Vector3(0.2, -0.4, -19.5), look: new THREE.Vector3(-1.4, 0.5, -24) },
+        { p: 0.34, pos: new THREE.Vector3(0.0, 2.5, -31.5), look: new THREE.Vector3(0, 0.3, -46) },
+        { p: 0.42, pos: new THREE.Vector3(-1.8, 0.35, -39.2), look: new THREE.Vector3(-2.6, 0.3, -46) },
+        { p: 0.53, pos: new THREE.Vector3(1.8, 0.35, -50.2), look: new THREE.Vector3(2.6, 0.3, -57) },
+        { p: 0.63, pos: new THREE.Vector3(-1.6, 0.35, -61.2), look: new THREE.Vector3(-2.4, 0.3, -68) },
+        { p: 0.72, pos: new THREE.Vector3(0, 2.2, -81.8), look: new THREE.Vector3(0, 0.25, -90) },
+        { p: 0.80, pos: new THREE.Vector3(0, 0.55, -83.2), look: new THREE.Vector3(0, 0.25, -90) },
+        { p: 0.87, pos: new THREE.Vector3(0, 0.55, -108.5), look: new THREE.Vector3(0, 2.4, -148) },
+        { p: 0.93, pos: new THREE.Vector3(0, 0.85, -110.8), look: new THREE.Vector3(0, 2.8, -148) },
+        // Act 6 Plot Twist: Hyper-speed reverse pullback straight back outside Act 1's Singularity Core!
+        { p: 1.00, pos: new THREE.Vector3(0, 0.25, 11.4), look: new THREE.Vector3(0, 0, 0) }
     ];
 
     const sampleRail = (p, outPos, outLook) => {
-        for (let i = 0; i < KEYFRAMES.length - 1; i++) {
-            const a = KEYFRAMES[i];
-            const b = KEYFRAMES[i + 1];
+        for (let i = 0; i < RAIL.length - 1; i++) {
+            const a = RAIL[i];
+            const b = RAIL[i + 1];
             if (p >= a.p && p <= b.p) {
                 const k = smoothstep(a.p, b.p, p);
                 outPos.lerpVectors(a.pos, b.pos, k);
@@ -965,242 +1217,460 @@ const start3D = async () => {
                 return;
             }
         }
-        const last = KEYFRAMES[KEYFRAMES.length - 1];
-        outPos.copy(last.pos);
-        outLook.copy(last.look);
+        outPos.copy(RAIL[RAIL.length - 1].pos);
+        outLook.copy(RAIL[RAIL.length - 1].look);
     };
 
-    // Raycaster for Act 3 3D artifact hover & click-to-zoom
-    const raycaster = new THREE.Raycaster();
-    const ndc = new THREE.Vector2();
+    // ---- 7. DOM Controls & Events ----
+    const scrollFill = document.getElementById('scrollFill');
+    const hudAct = document.getElementById('hudAct');
+    const hudFocal = document.getElementById('hudFocal');
+    const hudCoords = document.getElementById('hudCoords');
+    const hudFps = document.getElementById('hudFps');
+    const hudHint = document.getElementById('hudHint');
+    const xrayToggle = document.getElementById('xrayToggle');
+    const freecamToggle = document.getElementById('freecamToggle');
+    const cueLayers = Array.from(document.querySelectorAll('.cue-layer'));
 
-    window.addEventListener('click', (e) => {
-        if (document.body.classList.contains('case-open')) return;
-        if (e.target.closest('a, button')) return;
-        if (scrollSmooth < 0.35 || scrollSmooth > 0.74) return;
-        ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
-        ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
-        raycaster.setFromCamera(ndc, camera);
-        const hits = raycaster.intersectObjects(clickableMeshes);
-        if (hits.length) {
-            openCaseStudy(hits[0].object.userData.artifactIdx);
+    const portalKicker = document.getElementById('portalKicker');
+    const portalName = document.getElementById('portalName');
+    const portalDesc = document.getElementById('portalDesc');
+    const portalEnterBtn = document.getElementById('portalEnterBtn');
+
+    const riftRoom = document.getElementById('riftRoom');
+    const riftTag = document.getElementById('riftTag');
+    const riftTitle = document.getElementById('riftTitle');
+    const riftSummary = document.getElementById('riftSummary');
+    const riftSpecs = document.getElementById('riftSpecs');
+    const riftRepo = document.getElementById('riftRepo');
+
+    const enterRift = (idx) => {
+        const r = RIFTS[idx];
+        if (!r) return;
+        insideRift = idx;
+        riftTag.textContent = r.tag;
+        riftTitle.textContent = r.name;
+        riftSummary.textContent = r.summary;
+        riftSpecs.innerHTML = r.specs.map((s) => `<span>${s}</span>`).join('');
+        riftRepo.href = r.repo;
+        document.body.classList.add('in-rift');
+        riftRoom.setAttribute('aria-hidden', 'false');
+        AudioEngine.metallicPing(960, 0.08);
+    };
+
+    const exitRift = () => {
+        if (insideRift === -1) return;
+        insideRift = -1;
+        document.body.classList.remove('in-rift');
+        riftRoom.setAttribute('aria-hidden', 'true');
+        AudioEngine.metallicPing(480, 0.06);
+    };
+
+    portalEnterBtn.addEventListener('click', () => enterRift(activePortalIdx));
+    document.getElementById('riftExitBtn').addEventListener('click', exitRift);
+    document.getElementById('riftNextBtn').addEventListener('click', () => enterRift((insideRift + 1) % RIFTS.length));
+
+    // Act 4 Layer Tabs
+    const layerTabs = Array.from(document.querySelectorAll('.layer-tab'));
+    layerTabs.forEach((tab) => {
+        const idx = parseInt(tab.dataset.layer, 10);
+        tab.addEventListener('click', () => {
+            isolatedLayer = isolatedLayer === idx ? -1 : idx;
+            layerTabs.forEach((t, i) => t.classList.toggle('active', i === isolatedLayer));
+            AudioEngine.metallicPing(720 + idx * 120, 0.06);
+        });
+    });
+
+    // Act 5 Keystroke Water Ripples + Transmit Light Beam
+    const spawnRipple = (strength = 1.0) => {
+        const rp = ripples[rippleCursor];
+        rp.set(0.35 + Math.random() * 0.3, 0.38 + Math.random() * 0.24, (performance.now() - startTime) * 0.001, strength);
+        rippleCursor = (rippleCursor + 1) % MAX_RIPPLES;
+        AudioEngine.rippleDrop();
+    };
+
+    const sigSender = document.getElementById('sigSender');
+    const sigMsg = document.getElementById('sigMsg');
+    const txStatus = document.getElementById('txStatus');
+    [sigSender, sigMsg].forEach((inp) => {
+        inp.addEventListener('input', () => spawnRipple(1.0));
+    });
+
+    document.getElementById('signalForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        beamTriggerTime = (performance.now() - startTime) * 0.001;
+        spawnRipple(1.8);
+        AudioEngine.beamFire();
+        const subject = encodeURIComponent(`Singularity Archive Signal from ${sigSender.value.trim()}`);
+        const body = encodeURIComponent(sigMsg.value.trim());
+        txStatus.textContent = 'BEAM TRANSMITTED // LAUNCHING MAIL CLIENT...';
+        txStatus.style.color = '#e64749';
+        setTimeout(() => {
+            window.location.href = `mailto:kbrajesh5688@gmail.com?subject=${subject}&body=${body}`;
+        }, 550);
+    });
+
+    const copyMailBtn = document.getElementById('copyMailBtn');
+    copyMailBtn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText('kbrajesh5688@gmail.com');
+            copyMailBtn.textContent = 'COPIED';
+            spawnRipple(1.3);
+            setTimeout(() => (copyMailBtn.textContent = 'COPY EMAIL'), 1800);
+        } catch { }
+    });
+
+    // Free-Cam Toggle
+    const setFreeCam = (on) => {
+        exitRift();
+        freeCamActive = on;
+        document.body.classList.toggle('freecam', on);
+        freecamToggle.classList.toggle('active', on);
+        freecamToggle.textContent = on ? 'LOCK TO RAIL' : 'UNLOCK FREE-CAM';
+        freecamToggle.setAttribute('aria-pressed', String(on));
+        if (on) {
+            freeEuler.setFromQuaternion(camera.quaternion, 'YXZ');
+            AudioEngine.metallicPing(1100, 0.07);
+        } else {
+            AudioEngine.metallicPing(520, 0.05);
+        }
+    };
+    freecamToggle.addEventListener('click', () => setFreeCam(!freeCamActive));
+    document.getElementById('recFreecamBtn').addEventListener('click', () => setFreeCam(true));
+
+    const restartTop = () => {
+        setFreeCam(false);
+        exitRift();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        AudioEngine.bassDrop();
+    };
+    document.getElementById('brandReset').addEventListener('click', restartTop);
+    document.getElementById('loopRestartBtn').addEventListener('click', restartTop);
+
+    // Hold-to-X-Ray Controls (Spacebar, Long-Press on Canvas, or HUD Pill)
+    xrayToggle.addEventListener('click', () => {
+        xrayToggleOn = !xrayToggleOn;
+        xrayToggle.classList.toggle('active', xrayToggleOn);
+        xrayToggle.setAttribute('aria-pressed', String(xrayToggleOn));
+        AudioEngine.metallicPing(xrayToggleOn ? 1240 : 480, 0.06);
+    });
+
+    window.addEventListener('keydown', (e) => {
+        if (e.target.matches('input, textarea')) return;
+        keys[e.code] = true;
+        if (e.code === 'Space') {
+            e.preventDefault();
+            if (!xrayHeld) AudioEngine.metallicPing(1180, 0.05);
+            xrayHeld = true;
+        } else if (e.code === 'Escape') {
+            exitRift();
+            if (freeCamActive) setFreeCam(false);
         }
     });
 
-    // Mood Colors for Fog / Environment Transitions
-    const colVoid = new THREE.Color('#050507');
-    const colBlue = new THREE.Color('#060c1a');
-    const colRed = new THREE.Color('#14070a');
-    const colCyan = new THREE.Color('#06121a');
-    const colAmber = new THREE.Color('#150e06');
-    const colEngine = new THREE.Color('#060812');
-    const colHorizon = new THREE.Color('#1c1012');
+    window.addEventListener('keyup', (e) => {
+        keys[e.code] = false;
+        if (e.code === 'Space') xrayHeld = false;
+    });
 
+    // Pointer, Drag, Raycasting & Long-Press X-Ray
+    const raycaster = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    let longPressTimer = null;
+    let hoveredRift = -1;
+
+    const reticle = document.getElementById('reticle');
+    const reticleTag = document.getElementById('reticleTag');
+    const retPos = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
+    let retTargetW = 32;
+    let retTargetH = 32;
+
+    window.addEventListener(
+        'pointermove',
+        (e) => {
+            const dx = e.clientX - pointer.rawX;
+            const dy = e.clientY - pointer.rawY;
+            pointer.rawX = e.clientX;
+            pointer.rawY = e.clientY;
+            pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+            pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+            if (draggingEngine) {
+                engineYaw += dx * 0.008;
+                enginePitch = clamp(enginePitch + dy * 0.006, -1.1, 1.1);
+            } else if (draggingFree) {
+                freeEuler.y -= dx * 0.0038;
+                freeEuler.x = clamp(freeEuler.x - dy * 0.0038, -1.35, 1.35);
+            }
+        },
+        { passive: true }
+    );
+
+    window.addEventListener('pointerdown', (e) => {
+        if (!booted || e.target.closest('a, button, input, textarea, .command-monolith')) return;
+        if (freeCamActive) {
+            draggingFree = true;
+            return;
+        }
+        if (currentStage === 3 && insideRift === -1) {
+            draggingEngine = true;
+            return;
+        }
+        // Long-press anywhere for Hold-to-X-Ray
+        longPressTimer = setTimeout(() => {
+            xrayHeld = true;
+            AudioEngine.metallicPing(1180, 0.05);
+        }, 260);
+    });
+
+    window.addEventListener('pointerup', (e) => {
+        clearTimeout(longPressTimer);
+        if (xrayHeld && !keys['Space']) xrayHeld = false;
+        draggingEngine = false;
+        draggingFree = false;
+
+        if (!booted || freeCamActive || insideRift !== -1) return;
+        if (e.target.closest('a, button, input, textarea, .command-monolith')) return;
+
+        // Click portal to fly inside
+        if (currentStage === 2) {
+            ndc.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+            raycaster.setFromCamera(ndc, camera);
+            const hits = raycaster.intersectObjects(portalHitMeshes);
+            if (hits.length) enterRift(hits[0].object.userData.riftIdx);
+        }
+    });
+
+    // ---- 8. Main 60FPS Render Loop ----
     const railPos = new THREE.Vector3();
     const railLook = new THREE.Vector3();
     const curLook = new THREE.Vector3(0, 0, 0);
-    const tmpColor = new THREE.Color();
+    const freeFwd = new THREE.Vector3();
+    const freeRight = new THREE.Vector3();
+    const cursorWorld = new THREE.Vector3();
 
-    let horizonBoostSmooth = 0;
     let rafId = null;
     let paused = false;
+    let frames = 0;
+    let fpsTimer = performance.now();
+    let lastFrame = performance.now();
     const startTime = performance.now();
 
-    const getPanelIndex = (p) => {
-        if (p < 0.19) return 0;
-        if (p < 0.37) return 1;
-        if (p < 0.49) return 2;
-        if (p < 0.61) return 3;
-        if (p < 0.73) return 4;
-        if (p < 0.87) return 5;
-        return 6;
-    };
-
-    const getRailDotIndex = (panelIdx) => {
-        if (panelIdx === 0) return 0;
-        if (panelIdx === 1) return 1;
-        if (panelIdx <= 4) return 2;
-        if (panelIdx === 5) return 3;
-        return 4;
+    const getStageFromScroll = (p) => {
+        if (p < 0.14) return 0;
+        if (p < 0.35) return 1;
+        if (p < 0.67) return 2;
+        if (p < 0.82) return 3;
+        if (p < 0.94) return 4;
+        return 5;
     };
 
     const animate = () => {
         if (paused) return;
         rafId = requestAnimationFrame(animate);
 
-        const elapsed = (performance.now() - startTime) * 0.001;
-        scrollSmooth = lerp(scrollSmooth, scrollTarget, 0.062);
-        pointer.sx = lerp(pointer.sx, pointer.x, 0.07);
-        pointer.sy = lerp(pointer.sy, pointer.y, 0.07);
+        const now = performance.now();
+        const dt = Math.min((now - lastFrame) * 0.001, 0.05);
+        lastFrame = now;
+        const elapsed = (now - startTime) * 0.001;
+
+        // Live FPS Counter
+        frames++;
+        if (now - fpsTimer >= 500) {
+            hudFps.textContent = `${Math.round((frames * 1000) / (now - fpsTimer))} FPS`;
+            frames = 0;
+            fpsTimer = now;
+        }
+
+        // Smooth Scroll + Velocity Time Dilation
+        const prevScroll = scrollSmooth;
+        scrollSmooth = lerp(scrollSmooth, scrollTarget, 0.068);
+        const instVel = (scrollSmooth - prevScroll) / Math.max(dt, 0.008);
+        scrollVel = lerp(scrollVel, clamp(instVel, -1.6, 1.6), 0.14);
+        const speedAbs = Math.abs(scrollVel);
 
         scrollFill.style.width = `${scrollSmooth * 100}%`;
 
-        // Sync active Act HTML panel + transition sound
-        const nextPanel = getPanelIndex(scrollSmooth);
-        if (nextPanel !== currentPanelIdx) {
-            currentPanelIdx = nextPanel;
-            actPanels.forEach((el, i) => el.classList.toggle('is-active', i === currentPanelIdx));
-            actIndicator.textContent = ACT_TITLES[currentPanelIdx];
-            const railIdx = getRailDotIndex(currentPanelIdx);
-            railDots.forEach((d, i) => d.classList.toggle('active', i === railIdx));
-            playWhoosh();
+        // Sync Stage & UI
+        const nextStage = getStageFromScroll(scrollSmooth);
+        if (nextStage !== currentStage) {
+            currentStage = nextStage;
+            cueLayers.forEach((el, i) => el.classList.toggle('is-visible', i === currentStage));
+            hudAct.textContent = ACT_HUD_LABELS[currentStage];
+            hudHint.textContent = ACT_HINTS[currentStage];
+            if (currentStage === 5) freecamToggle.classList.add('unlocked');
         }
 
-        // 1. Update Act 1 Prism + Spark + Cursor-Repelling Dust
-        prism.rotation.y = elapsed * 0.28 + pointer.sx * 0.45;
-        prism.rotation.x = Math.sin(elapsed * 0.5) * 0.12 - pointer.sy * 0.35;
-        const sparkPulse = 1.0 + Math.sin(elapsed * 2.8) * 0.18;
-        sparkCore.scale.setScalar(sparkPulse);
-        sparkGlow.scale.setScalar(2.1 + Math.sin(elapsed * 2.8) * 0.38);
-        sparkLight.intensity = 4.6 + Math.sin(elapsed * 2.8) * 1.4;
-        sparkLight.color.setHSL(0.06 + Math.sin(elapsed * 0.5) * 0.04, 0.9, 0.6);
+        // Pointer damping
+        pointer.sx = lerp(pointer.sx, pointer.x, 0.08);
+        pointer.sy = lerp(pointer.sy, pointer.y, 0.08);
 
-        if (!reducedMotion) {
-            const posAttr = dustGeo.attributes.position;
-            const arr = posAttr.array;
-            const cx = pointer.sx * 5.0;
-            const cy = pointer.sy * 3.5;
-            const camZ = camera.position.z;
-            for (let i = 0; i < dustCount; i++) {
-                const ix = i * 3;
-                let bx = dustBase[ix] + Math.sin(elapsed * 0.35 + i) * 0.18;
-                let by = dustBase[ix + 1] + Math.cos(elapsed * 0.3 + i) * 0.18;
-                const bz = dustBase[ix + 2];
-                if (Math.abs(bz - (camZ - 6)) < 12) {
-                    const dx = bx - cx;
-                    const dy = by - cy;
-                    const d2 = dx * dx + dy * dy;
-                    if (d2 < 6.5) {
-                        const push = (1.0 - d2 / 6.5) * 0.85;
-                        bx += dx * push;
-                        by += dy * push;
-                    }
-                }
-                arr[ix] = lerp(arr[ix], bx, 0.08);
-                arr[ix + 1] = lerp(arr[ix + 1], by, 0.08);
+        // Hold-to-X-Ray Shockwave + Wireframe Strip
+        const xrayTarget = xrayHeld || xrayToggleOn ? 1.0 : 0.0;
+        xrayAmt = lerp(xrayAmt, xrayTarget, 0.12);
+        filmUniforms.uTime.value = elapsed;
+        filmUniforms.uXray.value = xrayAmt;
+        filmUniforms.uXrayWave.value = xrayAmt;
+        filmUniforms.uChroma.value = clamp(speedAbs * 1.45 + xrayAmt * 0.45, 0, 1.4);
+
+        const wireOn = xrayAmt > 0.35;
+        for (let i = 0; i < xrayWireTargets.length; i++) xrayWireTargets[i].wireframe = wireOn;
+        colliderGroup.visible = wireOn;
+
+        // 1. Update Act 1 Singularity & Cursor Gravity Magnet
+        coreUniforms.uTime.value = elapsed;
+        coreUniforms.uXray.value = xrayAmt;
+        pUniforms.uTime.value = elapsed;
+        pUniforms.uStretch.value = clamp(speedAbs * 2.2, 0, 1.6);
+        pUniforms.uOpen.value = smoothstep(0.08, 0.16, scrollSmooth) * (1.0 - smoothstep(0.94, 1.0, scrollSmooth));
+        pUniforms.uXray.value = xrayAmt;
+        cursorWorld.set(pointer.sx * 4.2, pointer.sy * 2.6, 0.5);
+        pUniforms.uCursor.value.lerp(cursorWorld, 0.12);
+
+        // 2. Update Act 2 LiDAR 360° Reconstruction Pulse
+        const lidarProg = smoothstep(0.12, 0.32, scrollSmooth);
+        lidarUniforms.uRadius.value = freeCamActive ? 40 : lidarProg * 28.0;
+        lidarUniforms.uXray.value = xrayAmt;
+
+        // 3. Update Act 3 Portals + Nearest Rift HUD
+        if (currentStage === 2) {
+            const idx = scrollSmooth < 0.47 ? 0 : scrollSmooth < 0.58 ? 1 : 2;
+            if (idx !== activePortalIdx) {
+                activePortalIdx = idx;
+                portalKicker.textContent = `ACT III · RIFT 0${idx + 1} / 03`;
+                portalName.textContent = RIFTS[idx].name;
+                portalDesc.textContent = RIFTS[idx].short;
+                AudioEngine.metallicPing(640 + idx * 120, 0.045);
             }
-            posAttr.needsUpdate = true;
         }
 
-        // 2. Update Act 2 Blueprint Awakening & Wireframe->Clay->Glass Morph
-        const bpProg = smoothstep(0.16, 0.36, scrollSmooth);
-        gridUniforms.uTime.value = elapsed;
-        gridUniforms.uWave.value = bpProg;
-        const morphClay = smoothstep(0.20, 0.29, scrollSmooth);
-        const morphPolished = smoothstep(0.28, 0.36, scrollSmooth);
-
-        bpShapes.forEach((s, i) => {
-            s.holder.position.lerpVectors(s.startPos, s.targetPos, bpProg);
-            s.holder.rotation.y = elapsed * s.speed + bpProg * 1.5;
-            s.holder.rotation.x = Math.sin(elapsed * 0.4 + i) * 0.25;
-            s.solidMat.opacity = morphClay * 0.95;
-            s.solidMat.roughness = lerp(0.92, 0.14, morphPolished);
-            s.solidMat.metalness = lerp(0.05, 0.85, morphPolished);
-            s.solidMat.clearcoat = morphPolished;
-            s.wireMat.opacity = lerp(0.9, 0.24, morphPolished);
-        });
-
-        // 3. Update Act 3 Artifacts + Live Screen + Hover Lift
-        updateCabinScreen(elapsed);
-
-        if (scrollSmooth > 0.35 && scrollSmooth < 0.74 && !document.body.classList.contains('case-open')) {
-            ndc.x = pointer.x;
-            ndc.y = pointer.y;
-            raycaster.setFromCamera(ndc, camera);
-            const hits = raycaster.intersectObjects(clickableMeshes);
-            const nextH = hits.length ? hits[0].object.userData.artifactIdx : -1;
-            if (nextH !== hoveredArtifact && nextH !== -1) playChime(1020);
-            hoveredArtifact = nextH;
-        } else {
-            hoveredArtifact = -1;
-        }
-
-        artifacts.forEach((art, i) => {
-            const isHov = hoveredArtifact === i;
-            art.hoverAmt = lerp(art.hoverAmt, isHov ? 1 : 0, 0.1);
-            art.floatGroup.position.y = Math.sin(elapsed * 1.4 + i * 2) * 0.1 + art.hoverAmt * 0.38;
-            art.floatGroup.rotation.y = Math.sin(elapsed * 0.65 + i) * 0.28 + art.hoverAmt * elapsed * 0.35;
-            if (i === 1 && art.extra) {
-                art.extra[0].rotation.z = elapsed * (0.6 + art.hoverAmt * 1.1);
-                art.extra[1].rotation.y = -elapsed * (0.45 + art.hoverAmt * 1.0);
-            }
-            if (i === 2 && art.extra) {
-                art.extra[0].rotation.y = elapsed * (0.7 + art.hoverAmt * 1.2);
-                art.extra[0].rotation.x = elapsed * 0.45;
-            }
-        });
-
-        // Dynamic gallery spotlight tracking active artifact
-        const activeArt = currentPanelIdx >= 2 && currentPanelIdx <= 4 ? currentPanelIdx - 2 : 0;
-        const spotTargetPos = artifacts[activeArt].group.position;
-        gallerySpot.position.lerp(new THREE.Vector3(spotTargetPos.x, 3.6, spotTargetPos.z + 2.2), 0.08);
-        gallerySpot.color.lerp(artifacts[activeArt].color, 0.08);
-
-        // 4. Update Act 4 Engine Room Layers + Hover Isolation
+        // 4. Update Act 4 Exploded Engine Teardown
+        const explodeAmt = freeCamActive ? 1.0 : smoothstep(0.66, 0.78, scrollSmooth);
+        if (!draggingEngine) engineYaw += dt * 0.18;
+        engineOrbit.rotation.y = lerp(engineOrbit.rotation.y, engineYaw, 0.1);
+        engineOrbit.rotation.x = lerp(engineOrbit.rotation.x, enginePitch, 0.1);
         engineLayers.forEach((layer, i) => {
-            const isIsolated = hoveredLayer === -1 || hoveredLayer === i;
-            const isFocused = hoveredLayer === i;
-            layer.group.rotation.y = elapsed * layer.speed * (isFocused ? 2.0 : 1.0);
-            const targetScale = isFocused ? 1.12 : hoveredLayer === -1 ? 1.0 : 0.92;
-            layer.group.scale.setScalar(lerp(layer.group.scale.x, targetScale, 0.1));
-            layer.plateMat.opacity = lerp(layer.plateMat.opacity, isIsolated ? 0.88 : 0.14, 0.1);
-            layer.plateMat.emissiveIntensity = lerp(layer.plateMat.emissiveIntensity, isFocused ? 0.85 : isIsolated ? 0.16 : 0.02, 0.1);
-            layer.ringMat.opacity = lerp(layer.ringMat.opacity, isFocused ? 1.0 : isIsolated ? 0.72 : 0.12, 0.1);
+            const targetY = layer.baseOffset * explodeAmt;
+            layer.group.position.y = lerp(layer.group.position.y, targetY, 0.1);
+            layer.group.rotation.y = elapsed * layer.speed;
+            const isFocused = isolatedLayer === -1 || isolatedLayer === i;
+            layer.ringMat.opacity = lerp(layer.ringMat.opacity, isFocused ? 0.96 : 0.12, 0.12);
+            layer.ringMat.emissiveIntensity = lerp(layer.ringMat.emissiveIntensity, isolatedLayer === i ? 1.25 : isFocused ? 0.25 : 0.02, 0.12);
+            layer.plateMat.opacity = lerp(layer.plateMat.opacity, isFocused ? 0.75 : 0.12, 0.12);
         });
 
-        // 5. Update Act 5 Horizon Sun & Water
-        horizonBoostSmooth = lerp(horizonBoostSmooth, horizonBoost, 0.08);
-        horizonUniforms.uTime.value = elapsed;
-        horizonUniforms.uBoost.value = horizonBoostSmooth;
-        sunLight.intensity = 7.5 + horizonBoostSmooth * 5.0;
-        horizonMonoliths.forEach((m, i) => {
-            m.mesh.position.y = m.baseY + Math.sin(elapsed * 0.7 + i * 1.3) * 0.18;
-        });
+        // 5. Update Act 5 Mirror Horizon + Send Light Beam
+        waterUniforms.uTime.value = elapsed;
+        const beamAge = elapsed - beamTriggerTime;
+        const beamVal = beamAge > 0 && beamAge < 2.2 ? Math.sin((beamAge / 2.2) * Math.PI) : 0;
+        waterUniforms.uBeam.value = beamVal;
+        beamMat.opacity = beamVal * 0.9;
+        signalBeam.scale.set(1 + beamVal * 0.8, 1, 1 + beamVal * 0.8);
 
-        // 6. Dynamic Scene Mood Fog Transitions
-        if (scrollSmooth < 0.18) tmpColor.copy(colVoid);
-        else if (scrollSmooth < 0.36) tmpColor.lerpColors(colVoid, colBlue, smoothstep(0.18, 0.32, scrollSmooth));
-        else if (scrollSmooth < 0.49) tmpColor.lerpColors(colBlue, colRed, smoothstep(0.36, 0.44, scrollSmooth));
-        else if (scrollSmooth < 0.61) tmpColor.lerpColors(colRed, colCyan, smoothstep(0.49, 0.56, scrollSmooth));
-        else if (scrollSmooth < 0.73) tmpColor.lerpColors(colCyan, colAmber, smoothstep(0.61, 0.68, scrollSmooth));
-        else if (scrollSmooth < 0.86) tmpColor.lerpColors(colAmber, colEngine, smoothstep(0.73, 0.80, scrollSmooth));
-        else tmpColor.lerpColors(colEngine, colHorizon, smoothstep(0.86, 0.96, scrollSmooth));
+        // 6. Camera Motion: Free-Cam vs Inside-Rift vs Continuous Rail
+        riftBlend = lerp(riftBlend, insideRift !== -1 ? 1 : 0, 0.09);
 
-        scene.background.lerp(tmpColor, 0.08);
-        scene.fog.color.lerp(tmpColor, 0.08);
-        scene.fog.density = lerp(scene.fog.density, scrollSmooth > 0.85 ? 0.015 : 0.036, 0.06);
-
-        // 7. Camera Rail + Artifact Zoom-In Override
-        if (zoomedArtifact !== -1) {
-            const targetArt = artifacts[zoomedArtifact].group.position;
-            const offsetX = isMobile() ? 0 : -1.4;
-            railPos.set(targetArt.x + offsetX, targetArt.y + 0.25, targetArt.z + 3.7);
-            railLook.set(targetArt.x, targetArt.y + 0.1, targetArt.z);
+        if (freeCamActive) {
+            camera.quaternion.setFromEuler(freeEuler);
+            const speed = (keys['ShiftLeft'] ? 18 : 9) * dt;
+            camera.getWorldDirection(freeFwd);
+            freeRight.crossVectors(freeFwd, camera.up).normalize();
+            if (keys['KeyW'] || keys['ArrowUp']) camera.position.addScaledVector(freeFwd, speed);
+            if (keys['KeyS'] || keys['ArrowDown']) camera.position.addScaledVector(freeFwd, -speed);
+            if (keys['KeyD'] || keys['ArrowRight']) camera.position.addScaledVector(freeRight, speed);
+            if (keys['KeyA'] || keys['ArrowLeft']) camera.position.addScaledVector(freeRight, -speed);
+            if (keys['KeyE']) camera.position.y += speed * 0.75;
+            if (keys['KeyQ']) camera.position.y -= speed * 0.75;
+        } else if (insideRift !== -1) {
+            const anchor = portalWorldPositions[insideRift];
+            railPos.set(anchor.x + pointer.sx * 1.4, anchor.y + 0.35 + pointer.sy * 0.8, anchor.z - 1.2);
+            railLook.set(anchor.x, anchor.y + 0.1, anchor.z - 6.0);
+            camera.position.lerp(railPos, 0.08);
+            curLook.lerp(railLook, 0.08);
+            camera.lookAt(curLook);
         } else {
             sampleRail(scrollSmooth, railPos, railLook);
-            railPos.x += pointer.sx * 0.38;
-            railPos.y += pointer.sy * 0.22;
+            railPos.x += pointer.sx * 0.42;
+            railPos.y += pointer.sy * 0.24;
+            camera.position.lerp(railPos, 0.085);
+            curLook.lerp(railLook, 0.085);
+            camera.lookAt(curLook);
         }
 
-        camera.position.lerp(railPos, 0.075);
-        curLook.lerp(railLook, 0.075);
-        camera.lookAt(curLook);
+        // Velocity-Reactive Focal Length (35mm -> 16mm Warp)
+        const targetFov = clamp(44 + speedAbs * 34, 44, 78);
+        if (Math.abs(camera.fov - targetFov) > 0.05) {
+            camera.fov = lerp(camera.fov, targetFov, 0.12);
+            camera.updateProjectionMatrix();
+        }
+        const equivMm = Math.round(35 * (44 / camera.fov));
+        hudFocal.textContent = `${equivMm}mm`;
+        hudCoords.textContent = `X:${camera.position.x.toFixed(1)} Y:${camera.position.y.toFixed(1)} Z:${camera.position.z.toFixed(1)}`;
 
-        // 8. Custom Cursor
-        if (hasFinePointer && cursorDot && cursorRing && cursorTag) {
-            ringPos.x = lerp(ringPos.x, pointer.rawX, 0.18);
-            ringPos.y = lerp(ringPos.y, pointer.rawY, 0.18);
-            cursorDot.style.transform = `translate3d(${pointer.rawX}px, ${pointer.rawY}px, 0)`;
-            cursorRing.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0)`;
-            const el = document.elementFromPoint(pointer.rawX, pointer.rawY);
-            const isUi = el && Boolean(el.closest('a, button'));
-            const label = hoveredArtifact !== -1 ? 'INSPECT' : isUi ? 'SELECT' : '';
-            cursorTag.textContent = label;
-            cursorRing.classList.toggle('active', Boolean(label));
+        // Spatial Audio Sub-Bass Monolith Proximity + Doppler Shift
+        let minMonolithDist = 99;
+        for (let i = 0; i < monolithPositionsWorld.length; i++) {
+            minMonolithDist = Math.min(minMonolithDist, camera.position.distanceTo(monolithPositionsWorld[i]));
+        }
+        const monoProx = 1.0 - smoothstep(2.0, 12.0, minMonolithDist);
+        AudioEngine.updateSpatial(speedAbs, monoProx, xrayAmt);
+
+        // Render Active Non-Euclidean Portal Worlds
+        const portalsVisible = freeCamActive || (scrollSmooth > 0.30 && scrollSmooth < 0.72) || insideRift !== -1;
+        if (portalsVisible) {
+            for (let i = 0; i < 3; i++) {
+                portalAnimators[i](elapsed);
+                portalFrameUniformsList[i].uTime.value = elapsed;
+                if (insideRift === -1 || insideRift === i) {
+                    renderer.setRenderTarget(portalRTs[i]);
+                    renderer.render(portalScenes[i], camera);
+                }
+            }
+            renderer.setRenderTarget(null);
         }
 
-        if (composer) composer.render();
-        else renderer.render(scene, camera);
+        // Hover Raycast on Portals + Magnetic Reticle Snapping
+        if (hasFinePointer && reticle) {
+            hoveredRift = -1;
+            if (currentStage === 2 && insideRift === -1 && !freeCamActive) {
+                ndc.set(pointer.x, pointer.y);
+                raycaster.setFromCamera(ndc, camera);
+                const hits = raycaster.intersectObjects(portalHitMeshes);
+                if (hits.length) hoveredRift = hits[0].object.userData.riftIdx;
+            }
+
+            const domEl = document.elementFromPoint(pointer.rawX, pointer.rawY);
+            const snapEl = domEl ? domEl.closest('button, a') : null;
+            if (snapEl) {
+                const rect = snapEl.getBoundingClientRect();
+                retPos.x = lerp(retPos.x, rect.left + rect.width * 0.5, 0.24);
+                retPos.y = lerp(retPos.y, rect.top + rect.height * 0.5, 0.24);
+                retTargetW = lerp(retTargetW, rect.width + 12, 0.24);
+                retTargetH = lerp(retTargetH, rect.height + 10, 0.24);
+                reticle.classList.add('snapped');
+                reticleTag.textContent = '';
+            } else {
+                retPos.x = lerp(retPos.x, pointer.rawX, 0.22);
+                retPos.y = lerp(retPos.y, pointer.rawY, 0.22);
+                const size = hoveredRift !== -1 ? 58 : 30;
+                retTargetW = lerp(retTargetW, size, 0.22);
+                retTargetH = lerp(retTargetH, size, 0.22);
+                reticle.classList.toggle('snapped', hoveredRift !== -1);
+                reticleTag.textContent = hoveredRift !== -1 ? 'ENTER RIFT' : currentStage === 3 ? 'DRAG 360°' : '';
+            }
+            reticle.style.width = `${retTargetW}px`;
+            reticle.style.height = `${retTargetH}px`;
+            reticle.style.transform = `translate3d(${retPos.x - retTargetW * 0.5}px, ${retPos.y - retTargetH * 0.5}px, 0)`;
+        }
+
+        // Final Frame Render (Main World OR Fullscreen Portal World when Inside Rift)
+        if (insideRift !== -1 && riftBlend > 0.65) {
+            renderer.render(portalScenes[insideRift], camera);
+        } else if (composer) {
+            composer.render();
+        } else {
+            renderer.render(scene, camera);
+        }
     };
 
     animate();
@@ -1210,10 +1680,15 @@ const start3D = async () => {
         const h = window.innerHeight;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+        renderer.setPixelRatio(GPU.dpr);
         renderer.setSize(w, h);
         if (composer) composer.setSize(w, h);
         if (bloomPass) bloomPass.setSize(w, h);
+
+        const newRtW = Math.max(256, Math.floor(w * GPU.dpr * GPU.portalScale));
+        const newRtH = Math.max(256, Math.floor(h * GPU.dpr * GPU.portalScale));
+        portalRTs.forEach((rt) => rt.setSize(newRtW, newRtH));
+        portalFrameUniformsList.forEach((u) => u.uDrawRes.value.set(w * GPU.dpr, h * GPU.dpr));
     });
 
     document.addEventListener('visibilitychange', () => {
@@ -1222,9 +1697,10 @@ const start3D = async () => {
             cancelAnimationFrame(rafId);
         } else {
             paused = false;
+            lastFrame = performance.now();
             animate();
         }
     });
 };
 
-start3D();
+startEngine();
