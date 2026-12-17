@@ -4,16 +4,17 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#000000" />
-    <title>Brajesh Kumar — The Singularity Archive</title>
+    <meta name="theme-color" content="#0B0B0A" />
+    <meta name="color-scheme" content="only light" />
+    <title>Brajesh Kumar — Hardware Lab</title>
     <meta name="description"
-        content="The Singularity Archive — Interactive 3D spatial portfolio of Brajesh Kumar. AI & Data Science, computer vision, and local-first engineering." />
+        content="Brajesh Kumar — AI & Data Science, Computer Vision, Local-First Systems, and Formula Student Hardware Lab." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="./style.css?v=4" />
+    <link rel="stylesheet" href="./style.css?v=5" />
     <script type="importmap">
     {
       "imports": {
@@ -25,194 +26,372 @@
 </head>
 
 <body>
-    <!-- ACT 0: LiDAR Calibration Boot Sequence -->
-    <div class="boot" id="bootScreen">
-        <div class="boot-laser" id="bootLaser" aria-hidden="true"></div>
-        <div class="boot-corners mono">
-            <span id="bootStatusL">BOOT // CALIBRATING LIDAR OPTICS</span>
-            <span id="bootStatusR">GPU PIPELINE SYNCING</span>
-        </div>
-        <div class="boot-center">
-            <div class="boot-label mono">THE SINGULARITY ARCHIVE</div>
-            <div class="boot-percent" id="bootPercent">00</div>
-            <div class="boot-track"><span id="bootBar"></span></div>
-            <button type="button" class="enter-btn mono" id="enterSoundBtn" disabled>
-                <span class="enter-dot"></span>
-                <span>ENTER WITH SOUND</span>
-            </button>
-            <button type="button" class="enter-mute mono" id="enterMuteBtn" disabled>ENTER MUTED</button>
-        </div>
-        <div class="boot-corners mono">
-            <span>BRAJESH KUMAR · PUNE, IN</span>
-            <span id="bootTier">BENCHMARKING HARDWARE...</span>
+    <!-- BEAT 0: Calibration Boot & Split-Curtain Wipe -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="curtain curtain-top"></div>
+        <div class="curtain curtain-bottom"></div>
+        <div class="pre-core">
+            <div class="aperture-mark">
+                <span class="ap-ring"></span>
+                <span class="ap-dot"></span>
+            </div>
+            <div class="pre-laser"></div>
+            <p class="pre-label mono">(2026) BRAJESH // HARDWARE LAB</p>
         </div>
     </div>
 
-    <!-- Shutter Flash -->
-    <div class="shutter-flash" id="shutterFlash" aria-hidden="true"></div>
+    <!-- 2-Panel Hardware Instrument Workspace -->
+    <div class="workspace" id="workspace">
 
-    <!-- Magnetic Reticle Cursor -->
-    <div class="reticle" id="reticle" aria-hidden="true">
-        <span class="ret-corner tl"></span>
-        <span class="ret-corner tr"></span>
-        <span class="ret-corner bl"></span>
-        <span class="ret-corner br"></span>
-        <span class="ret-dot"></span>
-        <span class="ret-tag mono" id="reticleTag"></span>
-    </div>
+        <!-- LEFT PANEL (34% — Living Companion Instrument) -->
+        <aside class="panel panel-left" id="leftPanel">
 
-    <!-- WebGL Spatial Film Canvas -->
-    <canvas id="webgl"></canvas>
-
-    <!-- Live Director HUD (Ultra-Thin Telemetry) -->
-    <div class="scroll-rail-top" aria-hidden="true"><span id="scrollFill"></span></div>
-
-    <header class="hud-top mono">
-        <div class="hud-left">
-            <button type="button" class="brand-btn" id="brandReset">BRAJESH<span class="accent">.</span>ARCHIVE</button>
-            <span class="hud-sep">/</span>
-            <span id="hudAct">ACT 01 · SINGULARITY</span>
-        </div>
-        <div class="hud-right">
-            <span id="hudFocal">35mm</span>
-            <span class="hud-sep">·</span>
-            <span id="hudCoords">X:0.0 Y:0.0 Z:8.5</span>
-            <span class="hud-sep">·</span>
-            <span id="hudFps">60 FPS</span>
-            <button type="button" class="hud-pill" id="soundToggle" aria-pressed="false">AUDIO OFF</button>
-        </div>
-    </header>
-
-    <footer class="hud-bottom mono">
-        <div class="hud-b-left">
-            <button type="button" class="hud-pill" id="xrayToggle" aria-pressed="false">HOLD SPACE / X-RAY</button>
-            <span class="hud-tier" id="hudTier">GPU READY</span>
-        </div>
-        <div class="hud-b-center" id="hudHint">SCROLL TO ENTER EVENT HORIZON</div>
-        <div class="hud-b-right">
-            <button type="button" class="hud-pill freecam-btn" id="freecamToggle" aria-pressed="false">UNLOCK
-                FREE-CAM</button>
-        </div>
-    </footer>
-
-    <!-- Minimal Spatial Overlays (No Bulky Cards) -->
-    <div class="spatial-ui" id="spatialUi">
-        <!-- Act 1 -->
-        <section class="cue-layer is-visible" data-stage="0">
-            <div class="hero-caption">
-                <p class="kicker mono">ACT I · GRAVITY WELL</p>
-                <h1>THE SINGULARITY<br />ARCHIVE<span class="accent">.</span></h1>
-                <p class="sub">Brajesh Kumar — Building Real-World AI Systems · Move cursor to bend orbit</p>
-            </div>
-        </section>
-
-        <!-- Act 2 (Minimal caption — main narrative is engraved on 3D monoliths) -->
-        <section class="cue-layer" data-stage="1">
-            <div class="bottom-strip">
-                <p class="kicker mono">ACT II · LIDAR MIND PALACE</p>
-                <p class="sub">Engraved in space — Precision, Systems, Execution. Hold Space to strip shaders.</p>
-            </div>
-        </section>
-
-        <!-- Act 3: Non-Euclidean Portals HUD -->
-        <section class="cue-layer" data-stage="2">
-            <div class="portal-hud">
-                <p class="kicker mono" id="portalKicker">ACT III · RIFT 01 / 03</p>
-                <h2 id="portalName">CABINSPECT</h2>
-                <p class="sub" id="portalDesc">Solo-built industrial electrical cabinet inspection AI. Click portal to
-                    fly inside.</p>
-                <button type="button" class="action-line mono" id="portalEnterBtn">ENTER RIFT ↗</button>
-            </div>
-        </section>
-
-        <!-- Act 4: Exploded Engine Interactive Controls -->
-        <section class="cue-layer" data-stage="3">
-            <div class="engine-hud">
-                <div class="engine-meta">
-                    <p class="kicker mono">ACT IV · EXPLODED ENGINE</p>
-                    <h2>DRAG TO INSPECT 360°<span class="accent">.</span></h2>
+            <!-- State A: Home Live Telemetry & Bezier Clock -->
+            <div class="left-state left-home is-active" id="leftHome">
+                <div class="panel-header mono">
+                    <span>PUNE, INDIA</span>
+                    <span class="status-pill"><i class="sq-dot"></i>AVAILABLE</span>
                 </div>
-                <div class="layer-tabs mono" id="layerTabs">
-                    <button type="button" class="layer-tab" data-layer="0">01 · CORE SYSTEMS<span>Python · C++ · SQL ·
-                            DSA</span></button>
-                    <button type="button" class="layer-tab" data-layer="1">02 · AI &amp; LOGIC<span>PyTorch · OpenCV ·
-                            YOLO · Ollama</span></button>
-                    <button type="button" class="layer-tab" data-layer="2">03 · FRONTEND &amp; SHADERS<span>TypeScript ·
-                            Three.js · GLSL · PWAs</span></button>
-                    <button type="button" class="layer-tab" data-layer="3">04 · DEPLOYMENT &amp; CRAFT<span>SAEINDIA ·
-                            Javitron · Flask · Git</span></button>
-                </div>
-            </div>
-        </section>
 
-        <!-- Act 5: Mirror Horizon & Tactile Command Monolith -->
-        <section class="cue-layer" data-stage="4">
-            <div class="terminal-wrap">
-                <div class="command-monolith" id="commandMonolith">
-                    <div class="monolith-head mono">
-                        <span>ACT V · COMMAND MONOLITH</span>
-                        <span class="live-dot">ONLINE</span>
+                <div class="clock-stage">
+                    <canvas id="radialClock" aria-label="Live Pune IST Radial Clock"></canvas>
+                    <div class="clock-readout">
+                        <div class="clock-hm" id="clockHM">00:00</div>
+                        <div class="clock-meta mono" id="clockMeta">IST // 00S</div>
                     </div>
-                    <h2>TRANSMIT SIGNAL<span class="accent">.</span></h2>
-                    <p class="sub">Every keystroke ripples the mirror horizon. Open to AI/ML internships &amp;
-                        engineering builds.</p>
-                    <form class="monolith-form" id="signalForm">
-                        <input type="text" id="sigSender" placeholder="Your name or email" autocomplete="email"
-                            required />
-                        <textarea id="sigMsg" rows="2" placeholder="Type message to ripple the horizon..."
-                            required></textarea>
-                        <div class="monolith-actions">
-                            <button type="submit" class="transmit-btn mono" id="transmitBtn">SEND BEAM ↗</button>
-                            <button type="button" class="ghost-mini mono" id="copyMailBtn">COPY EMAIL</button>
-                            <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
-                                class="ghost-mini mono">GITHUB ↗</a>
+                </div>
+
+                <div class="left-footer">
+                    <p class="left-tagline">
+                        Building real-world AI systems, vision pipelines, and hardware-grounded software.
+                    </p>
+                    <div class="instrument-controls mono">
+                        <button type="button" class="ctrl-btn" id="invertBtn" aria-pressed="false"
+                            data-roll="INVERT COLOR">INVERT COLOR</button>
+                        <button type="button" class="ctrl-btn" id="soundBtn" aria-pressed="false"
+                            data-roll="SOUND: OFF">SOUND: OFF</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- State B: High-Contrast Icy-White Engineering Spec Sheet -->
+            <div class="left-state left-spec" id="leftSpec" aria-hidden="true">
+                <div class="spec-top mono">
+                    <span id="specIndex">01 / 04</span>
+                    <button type="button" class="spec-close mono" id="specClose">CLOSE ×</button>
+                </div>
+
+                <div class="spec-main">
+                    <p class="spec-cat mono" id="specCat">COMPUTER VISION</p>
+                    <h2 class="spec-title" id="specTitle">CabinSpect</h2>
+                    <p class="spec-desc" id="specDesc"></p>
+
+                    <div class="spec-grid mono">
+                        <div class="spec-cell">
+                            <span class="cell-k">ROLE</span>
+                            <strong class="cell-v" id="specRole"></strong>
                         </div>
-                        <div class="tx-status mono" id="txStatus">DIRECT: kbrajesh5688@gmail.com · +91 95765 69747</div>
-                    </form>
+                        <div class="spec-cell">
+                            <span class="cell-k">YEAR</span>
+                            <strong class="cell-v" id="specYear"></strong>
+                        </div>
+                        <div class="spec-cell">
+                            <span class="cell-k">STACK</span>
+                            <strong class="cell-v" id="specStack"></strong>
+                        </div>
+                        <div class="spec-cell">
+                            <span class="cell-k">HIGHLIGHT</span>
+                            <strong class="cell-v" id="specHighlight"></strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="spec-footer mono">
+                    <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer" class="spec-link"
+                        id="specLink" data-roll="GITHUB ↗">GITHUB ↗</a>
+                    <span class="spec-hint">DRAG 3D STAGE TO INSPECT</span>
                 </div>
             </div>
-        </section>
 
-        <!-- Act 6: Infinite Recursion Plot Twist -->
-        <section class="cue-layer" data-stage="5">
-            <div class="recursion-hud">
-                <p class="kicker mono">ACT VI · INFINITE RECURSION</p>
-                <h2>THE ENTIRE ARCHIVE LIVES INSIDE THE CORE<span class="accent">.</span></h2>
-                <div class="rec-actions mono">
-                    <button type="button" class="transmit-btn" id="loopRestartBtn">RE-ENTER SINGULARITY</button>
-                    <button type="button" class="ghost-mini" id="recFreecamBtn">BREAK THE RAIL (FREE-CAM)</button>
+            <!-- State C: Editorial Identity Card (ABOUT View) -->
+            <div class="left-state left-about" id="leftAbout" aria-hidden="true">
+                <div class="panel-header mono">
+                    <span>PROFILE // 02</span>
+                    <span>B.TECH AI &amp; DS</span>
+                </div>
+
+                <div class="editorial-mid">
+                    <p class="ed-kicker mono">BRAJESH KUMAR</p>
+                    <h2 class="ed-title">Beyond the code<span class="accent">.</span></h2>
+                    <p class="ed-copy">
+                        Engineering real-world AI systems in Pune. Focused on computer vision, local-first software
+                        architectures, and hands-on Formula Student motorsport engineering.
+                    </p>
+                </div>
+
+                <div class="editorial-links mono">
+                    <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer" class="ctrl-btn"
+                        data-roll="GITHUB ↗">GITHUB ↗</a>
+                    <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" class="ctrl-btn"
+                        data-roll="LINKEDIN ↗">LINKEDIN ↗</a>
+                    <button type="button" class="ctrl-btn" id="aboutCopyMail" data-roll="COPY EMAIL">COPY EMAIL</button>
                 </div>
             </div>
-        </section>
-    </div>
 
-    <!-- Inside Portal Full-Viewport Case Study Room HUD -->
-    <aside class="rift-room" id="riftRoom" aria-hidden="true">
-        <div class="rift-top mono">
-            <span id="riftTag">INSIDE RIFT 01</span>
-            <button type="button" class="hud-pill" id="riftExitBtn">ESC / FLY OUT</button>
-        </div>
-        <div class="rift-content">
-            <h2 id="riftTitle">CABINSPECT</h2>
-            <p id="riftSummary"></p>
-            <div class="rift-specs mono" id="riftSpecs"></div>
-            <div class="rift-links mono">
-                <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer" class="transmit-btn"
-                    id="riftRepo">INSPECT CODE ↗</a>
-                <button type="button" class="ghost-mini" id="riftNextBtn">NEXT RIFT →</button>
+            <!-- State D: Lab & Experiments Card (LAB View) -->
+            <div class="left-state left-lab" id="leftLab" aria-hidden="true">
+                <div class="panel-header mono">
+                    <span>EXPERIMENTS // 04</span>
+                    <span>ARCHIVE</span>
+                </div>
+
+                <div class="editorial-mid">
+                    <p class="ed-kicker mono">PLAYGROUND &amp; PROTOTYPES</p>
+                    <h2 class="ed-title">Hardware &amp; Lab<span class="accent">.</span></h2>
+                    <p class="ed-copy">
+                        Rapid builds, automation workflows, offline DBMS tools, and hardware-assisted vision prototypes
+                        shipped between semesters and hackathons.
+                    </p>
+                </div>
+
+                <div class="editorial-links mono">
+                    <button type="button" class="ctrl-btn" id="labBackWork" data-roll="← BACK TO 3D">← BACK TO
+                        3D</button>
+                    <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer" class="ctrl-btn"
+                        data-roll="ALL REPOS ↗">ALL REPOS ↗</a>
+                </div>
             </div>
-        </div>
-    </aside>
 
-    <!-- Free-Cam Helper Banner -->
-    <div class="freecam-banner mono" id="freecamBanner">
-        FREE-CAM ACTIVE · WASD FLY · Q/E ALTITUDE · DRAG TO LOOK · HOLD SPACE FOR X-RAY
+        </aside>
+
+        <!-- RIGHT PANEL (66% — Main Interactive Stage) -->
+        <main class="panel panel-right" id="rightPanel">
+
+            <!-- Persistent Minimal Navigation Bar -->
+            <header class="top-nav mono">
+                <nav class="nav-tabs" aria-label="Primary">
+                    <button type="button" class="nav-tab is-active" data-view="work" data-roll="WORK">WORK</button>
+                    <button type="button" class="nav-tab" data-view="about" data-roll="ABOUT">ABOUT</button>
+                    <button type="button" class="nav-tab" data-view="lab" data-roll="LAB">LAB</button>
+                </nav>
+                <a href="mailto:kbrajesh5688@gmail.com" class="nav-mail"
+                    data-roll="KBRAJESH5688@GMAIL.COM ↗">KBRAJESH5688@GMAIL.COM ↗</a>
+            </header>
+
+            <!-- VIEW 1: 3D Hardware Studio Stage + Mechanical Dial-Ruler -->
+            <section class="right-view view-work is-active" id="viewWork">
+                <div class="stage-wrap" id="stageWrap">
+                    <canvas id="webgl"></canvas>
+                    <div class="stage-vignette" aria-hidden="true"></div>
+
+                    <div class="stage-meta mono">
+                        <span id="stageAssetBadge">PBR STUDIO // DRAG 360°</span>
+                        <span id="stageCounter">CH 01 / 04</span>
+                    </div>
+
+                    <!-- Fixed Glassmorphic Mechanical Dial-Ruler -->
+                    <div class="dial-bar" id="dialBar">
+                        <div class="dial-top-row">
+                            <div class="dial-left-info">
+                                <span class="dial-idx mono" id="dialIdx">01</span>
+                                <span class="dial-cat mono" id="dialCat">COMPUTER VISION</span>
+                            </div>
+
+                            <div class="dial-ruler-shell" aria-hidden="true">
+                                <div class="dial-needle"></div>
+                                <div class="dial-ticks" id="dialTicks"></div>
+                            </div>
+
+                            <div class="dial-right-info">
+                                <div class="dial-title-wrap">
+                                    <h1 class="dial-title" id="dialTitle">CabinSpect</h1>
+                                    <span class="dial-year mono" id="dialYear">2026</span>
+                                </div>
+                                <button type="button" class="details-btn mono" id="seeDetailsBtn">
+                                    <span class="sq-mark">■</span>
+                                    <span>SEE DETAILS</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="dial-pills mono" id="dialPills" role="tablist" aria-label="Hardware projects">
+                            <button type="button" class="dial-pill is-active" data-idx="0">01 CABINSPECT</button>
+                            <button type="button" class="dial-pill" data-idx="1">02 NETRA-AI</button>
+                            <button type="button" class="dial-pill" data-idx="2">03 FINC ENGINE</button>
+                            <button type="button" class="dial-pill" data-idx="3">04 JAVITRON RACING</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: Hairline-Bordered Timeline (ABOUT View) -->
+            <section class="right-view view-about" id="viewAbout" aria-hidden="true">
+                <div class="view-scroll">
+                    <div class="section-intro">
+                        <span class="mono intro-kicker">TRACK RECORD // 2025 — 2029</span>
+                        <h2>Systems built under real constraints<span class="accent">.</span></h2>
+                    </div>
+
+                    <ul class="timeline">
+                        <li class="tl-row">
+                            <span class="tl-date mono">2025 — 2026</span>
+                            <div class="tl-body">
+                                <h3>Armedu — AI-ML Intern</h3>
+                                <p>Built a modular Video Threat Detection System combining LLaVA-7B via local Ollama,
+                                    Python, and OpenCV for real-time automated analysis.</p>
+                            </div>
+                            <span class="tl-tag mono">INTERNSHIP</span>
+                        </li>
+
+                        <li class="tl-row">
+                            <span class="tl-date mono">2026</span>
+                            <div class="tl-body">
+                                <h3>Team Javitron Racing — SUPRA SAEINDIA</h3>
+                                <p>Competed at Buddh International Circuit. Engineered the SUPRA Cost Report App and
+                                    official team web platform alongside Formula Student operations.</p>
+                            </div>
+                            <span class="tl-tag mono">MOTORSPORT</span>
+                        </li>
+
+                        <li class="tl-row">
+                            <span class="tl-date mono">2025 — 2029</span>
+                            <div class="tl-body">
+                                <h3>Ajeenkya D. Y. Patil University, Pune</h3>
+                                <p>B.Tech in Artificial Intelligence &amp; Data Science — maintaining an 8.5 CGPA
+                                    through second semester. Scored 99.10 percentile in JEE Mains April 2025 (up from 81
+                                    in January).</p>
+                            </div>
+                            <span class="tl-tag mono">8.5 CGPA</span>
+                        </li>
+
+                        <li class="tl-row">
+                            <span class="tl-date mono">2025 — 2026</span>
+                            <div class="tl-body">
+                                <h3>3x Hackathon Winner</h3>
+                                <p>Led builds and secured national and campus podium finishes across applied computer
+                                    vision, industrial inspection, and offline-first engineering.</p>
+                            </div>
+                            <span class="tl-tag mono">LEADERSHIP</span>
+                        </li>
+
+                        <li class="tl-row">
+                            <span class="tl-date mono">ACTIVE</span>
+                            <div class="tl-body">
+                                <h3>Technical Communities</h3>
+                                <p>Active member of SAEINDIA, Google Developer Groups (GDG), and the NVIDIA 6G Developer
+                                    Program. Focused on Python, C++, TypeScript, PyTorch, OpenCV, and local-first
+                                    architecture.</p>
+                            </div>
+                            <span class="tl-tag mono">NETWORK</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- VIEW 3: Asymmetric 2-Column Studio Masonry Grid (LAB View) -->
+            <section class="right-view view-lab" id="viewLab" aria-hidden="true">
+                <div class="view-scroll">
+                    <div class="section-intro">
+                        <span class="mono intro-kicker">LAB ARCHIVE // SIDE BUILDS &amp; TOOLS</span>
+                        <h2>Field experiments &amp; utilities<span class="accent">.</span></h2>
+                    </div>
+
+                    <div class="lab-grid">
+                        <!-- 01 Tall Card -->
+                        <article class="lab-card lab-tall">
+                            <div class="lab-visual vis-prathiksha">
+                                <!-- Drop <img src="./assets/media/prathiksha.webp" alt=""> or <video autoplay muted loop playsinline src="./assets/media/prathiksha.mp4"></video> here -->
+                                <div class="vis-mock mono">
+                                    <span class="mock-badge">HARDWARE + CV</span>
+                                    <div class="mock-grid-art">
+                                        <span class="mock-bar"></span>
+                                        <span class="mock-bar"></span>
+                                        <span class="mock-bar"></span>
+                                    </div>
+                                    <span class="mock-foot">REAL-TIME TELEMETRY // 01</span>
+                                </div>
+                            </div>
+                            <div class="lab-info">
+                                <div class="lab-head mono">
+                                    <span>01 // PRATHIKSHA 2.0</span>
+                                    <span>PROTOTYPE</span>
+                                </div>
+                                <p>Applied AI and systems prototype focused on real-time responsiveness, structured
+                                    feedback loops, and minimal-latency local execution.</p>
+                            </div>
+                        </article>
+
+                        <!-- 02 Standard Card -->
+                        <article class="lab-card">
+                            <div class="lab-visual vis-weathify">
+                                <!-- Drop <img src="./assets/media/weathify.webp" alt=""> or <video> here -->
+                                <div class="vis-mock mono">
+                                    <span class="mock-badge">GITHUB ACTIONS</span>
+                                    <div class="mock-wave"></div>
+                                    <span class="mock-foot">WHATSAPP CRON DISPATCH // 02</span>
+                                </div>
+                            </div>
+                            <div class="lab-info">
+                                <div class="lab-head mono">
+                                    <span>02 // WEATHIFY</span>
+                                    <span>AUTOMATION</span>
+                                </div>
+                                <p>Automated WhatsApp city weather notification pipeline orchestrated with Python and
+                                    scheduled GitHub Actions workflows.</p>
+                            </div>
+                        </article>
+
+                        <!-- 03 Standard Card -->
+                        <article class="lab-card">
+                            <div class="lab-visual vis-stayease">
+                                <!-- Drop <img src="./assets/media/stayease.webp" alt=""> or <video> here -->
+                                <div class="vis-mock mono">
+                                    <span class="mock-badge">OFFLINE-FIRST</span>
+                                    <div class="mock-cells"><i></i><i></i><i></i><i></i></div>
+                                    <span class="mock-foot">LOCAL DBMS ENGINE // 03</span>
+                                </div>
+                            </div>
+                            <div class="lab-info">
+                                <div class="lab-head mono">
+                                    <span>03 // STAYEASE</span>
+                                    <span>WEB APP</span>
+                                </div>
+                                <p>Offline-capable accommodation management DBMS web app designed for smooth tablet and
+                                    zero-network operation.</p>
+                            </div>
+                        </article>
+
+                        <!-- 04 Wide Card -->
+                        <article class="lab-card lab-wide">
+                            <div class="lab-visual vis-tutor">
+                                <!-- Drop <img src="./assets/media/tutor-pwa.webp" alt=""> or <video> here -->
+                                <div class="vis-mock mono">
+                                    <span class="mock-badge">LIVE DEPLOYMENT</span>
+                                    <div class="mock-ledger">
+                                        <span>PER-CLASS / HOURLY / MONTHLY ENGINE</span>
+                                        <strong>.XLSX EXPORT READY</strong>
+                                    </div>
+                                    <span class="mock-foot">ATTENDANCE-RECORD-NINE.VERCEL.APP // 04</span>
+                                </div>
+                            </div>
+                            <div class="lab-info">
+                                <div class="lab-head mono">
+                                    <span>04 // TUTOR ATTENDANCE PWA</span>
+                                    <a href="https://attendance-record-nine.vercel.app" target="_blank" rel="noreferrer"
+                                        class="lab-ext">LIVE ↗</a>
+                                </div>
+                                <p>Production tutoring tracker managing student attendance, per-class, per-hour, and
+                                    monthly fee calculations with one-click Excel report exports.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+        </main>
     </div>
 
-    <!-- Continuous One-Take Scroll Runway -->
-    <div class="scroll-runway" id="scrollRunway" aria-hidden="true"></div>
-
-    <script type="module" src="./main.js?v=4"></script>
+    <script type="module" src="./main.js?v=5"></script>
 </body>
 
 </html>
