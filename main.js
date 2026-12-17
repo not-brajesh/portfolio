@@ -756,6 +756,36 @@ const startStudio3D = async () => {
                     model.scale.setScalar(scale);
                     model.position.sub(center.multiplyScalar(scale));
 
+                    if (idx === 0) {
+                        cabinDoorPivot = model.getObjectByName('CabinDoorPivot') || null;
+                        cabinScanBar = model.getObjectByName('CabinScanBar') || null;
+                    } else if (idx === 1) {
+                        cctvLensHead = model.getObjectByName('CctvLensHead') || null;
+                    } else if (idx === 2) {
+                        const screenObj = model.getObjectByName('PhoneScreen');
+                        if (screenObj) {
+                            const screenMat = new THREE.MeshBasicMaterial({ map: fincTex });
+                            screenObj.traverse((child) => {
+                                if (child.isMesh) child.material = screenMat;
+                            });
+                            slots[2].hasLiveScreen = true;
+                        }
+                    } else if (idx === 3) {
+                        const loadedLeds = [];
+                        for (let i = 0; i < 9; i++) {
+                            const ledObj = model.getObjectByName(`ShiftLed_${i}`);
+                            if (ledObj) {
+                                ledObj.traverse((child) => {
+                                    if (child.isMesh && child.material) {
+                                        child.material = child.material.clone();
+                                        loadedLeds.push(child.material);
+                                    }
+                                });
+                            }
+                        }
+                        shiftLeds = loadedLeds;
+                    }
+
                     slots[idx].group.clear();
                     slots[idx].group.add(model);
                     slots[idx].customLoaded = true;
@@ -853,23 +883,23 @@ const startStudio3D = async () => {
             }
         });
 
-        // Hardware-specific procedural motion (when built-in placeholders are active)
-        if (!slots[0].customLoaded && cabinDoorPivot && cabinScanBar) {
+        // Hardware-specific procedural motion (works for built-in rigs and named GLB nodes)
+        if (cabinDoorPivot && cabinScanBar) {
             const targetDoorAngle = specOpen ? -1.15 : -0.35 + Math.sin(elapsed * 0.7) * 0.12;
             cabinDoorPivot.rotation.y = lerp(cabinDoorPivot.rotation.y, targetDoorAngle, 0.08);
             cabinScanBar.position.y = Math.sin(elapsed * 1.8) * 0.95;
         }
 
-        if (!slots[1].customLoaded && cctvLensHead) {
+        if (cctvLensHead) {
             cctvLensHead.rotation.y = lerp(cctvLensHead.rotation.y, mouse.sx * 0.58, 0.12);
             cctvLensHead.rotation.x = lerp(cctvLensHead.rotation.x, -mouse.sy * 0.45, 0.12);
         }
 
-        if (!slots[2].customLoaded && activeChapter === 2) {
+        if ((!slots[2].customLoaded || slots[2].hasLiveScreen) && activeChapter === 2) {
             updateFincScreen(elapsed);
         }
 
-        if (!slots[3].customLoaded && activeChapter === 3) {
+        if (shiftLeds.length > 0 && activeChapter === 3) {
             const litCount = Math.floor(((Math.sin(elapsed * 2.6) + 1) * 0.5) * 9.5);
             shiftLeds.forEach((m, i) => {
                 m.opacity = i < litCount ? 1.0 : 0.18;
