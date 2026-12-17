@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brajesh Kumar</title>
+    <meta name="description"
+        content="Brajesh Kumar — AI & Data Science student in Pune, 3x hackathon winner, and SAEINDIA member building real-world AI systems." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+
+<body>
+    <canvas id="webgl" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" id="progress"></div>
+
+    <header class="nav">
+        <a href="#hero" class="brand">BRAJESH<span class="dot">.</span></a>
+        <nav class="nav-links" aria-label="Primary">
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="section hero">
+            <div class="hero-copy">
+                <p class="eyebrow">PUNE, INDIA</p>
+                <h1>Brajesh<br />Kumar<span class="accent">.</span></h1>
+                <p class="lead">
+                    Building real-world AI systems that solve real-world problems.
+                    AI &amp; Data Science student, 3x hackathon winner, and SAEINDIA member.
+                </p>
+                <div class="cta-row">
+                    <a href="#about" class="btn btn-primary">Who I Am</a>
+                    <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
+                        class="btn btn-ghost">GitHub</a>
+                </div>
+            </div>
+            <div class="scroll-cue">SCROLL</div>
+        </section>
+
+        <section id="about" class="section about">
+            <div class="about-layout">
+                <div class="about-spacer" aria-hidden="true"></div>
+                <div class="about-copy">
+                    <p class="eyebrow reveal">ABOUT ME</p>
+                    <h2 class="reveal">Obsessed with systems that actually work<span class="accent">.</span></h2>
+                    <p class="bio reveal">
+                        I study B.Tech in Artificial Intelligence and Data Science at Ajeenkya D. Y. Patil University,
+                        Pune,
+                        and previously worked as an AI-ML intern at Armedu. Most of my time goes into Python, C++,
+                        TypeScript, computer vision, and local-first software built under real constraints.
+                    </p>
+
+                    <div class="facts reveal">
+                        <div class="fact">
+                            <span class="fact-num">99.10</span>
+                            <span class="fact-label">JEE Mains percentile in April 2025, up from 81 in January</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact-num">8.5</span>
+                            <span class="fact-label">CGPA through second semester</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact-num">3x</span>
+                            <span class="fact-label">Hackathon winner</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact-num">Active</span>
+                            <span class="fact-label">SAEINDIA, GDG, and NVIDIA 6G Developer Program</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <div class="contact-inner reveal">
+                <p class="eyebrow">SAY HELLO</p>
+                <h2>Let's connect<span class="accent">.</span></h2>
+                <p class="lead center">Open to AI/ML engineering conversations, internships, and open-source
+                    collaboration.</p>
+                <div class="cta-row center">
+                    <a href="mailto:kbrajesh5688@gmail.com" class="btn btn-primary">kbrajesh5688@gmail.com</a>
+                    <a href="tel:+919576569747" class="btn btn-ghost">+91 95765 69747</a>
+                    <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
+                        class="btn btn-ghost">GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>
