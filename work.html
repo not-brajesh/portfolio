@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work — Brajesh Kumar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,700..900&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=UnifrakturMaguntia&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css?v=1" />
+</head>
+
+<body>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Sticky Masthead -->
+    <header class="masthead">
+        <span class="mast-loc">Pune, IN</span>
+        <a href="./index.html" class="mast-logo masthead-font">The Paper Portfolio</a>
+        <button type="button" class="menu-btn" id="menuOpenBtn" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- 3-Line Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-top">
+            <span class="mono" style="font-size:0.72rem;opacity:0.6;">PUNE, IN</span>
+            <a href="./index.html" class="mast-logo masthead-font">The Paper Portfolio</a>
+            <button type="button" class="menu-close" id="menuCloseBtn" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="menu-links" aria-label="Main navigation">
+            <a href="./index.html" class="menu-link"><span>INDEX</span></a>
+            <a href="./work.html" class="menu-link is-current"><span>WORK</span></a>
+            <a href="./about.html" class="menu-link"><span>ABOUT</span></a>
+        </nav>
+        <div class="menu-foot mono">
+            <span>BRAJESH KUMAR © 2026</span>
+            <span>ARCHIVE · 11 BUILDS</span>
+        </div>
+    </div>
+
+    <!-- Horizontal Bookshelf Archive -->
+    <main class="bookshelf-wrap" id="bookshelf">
+        <section class="shelf-intro">
+            <div>
+                <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">ARCHIVE // 01 — 11</span>
+                <h1 class="display" style="margin-top:0.6rem;">FEATURED<br />WORK</h1>
+            </div>
+            <p>Click any spine to pull the dossier open. Scroll sideways to browse all 11 shipped AI, vision, C++17,
+                and web engineering builds.</p>
+        </section>
+
+        <!-- 01: CabinSpect -->
+        <article class="book-spine is-open">
+            <div class="spine-strip">
+                <span class="new-badge">NEW</span>
+                <span class="spine-title">CABINSPECT</span>
+                <span class="spine-year mono">2026</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/desktop.jpeg" alt="CabinSpect Project EAGLE-EYE" class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">CABINSPECT (EAGLE-EYE)</h2>
+                    <p>Automated AI quality-control prototype for electrical control cabinets pitched across hackathons
+                        (including CodeApex 3.0 at VIT Pune). Combines cabinet photos, GA PDF schematics, wire/label
+                        sheets, and QC checklists to generate evidence-backed PASS/FAIL/REVIEW reports.</p>
+                </div>
+                <div class="book-tags mono">
+                    <span>PYTHON</span><span>OPENCV</span><span>YOLO</span><span>DINO</span><span>PADDLEOCR</span>
+                </div>
+                <div style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+                    <a href="https://not-brajesh.github.io/CabinSpect.demo/" target="_blank" rel="noreferrer"
+                        class="book-cta mono">LIVE DEMO ↗</a>
+                    <a href="https://github.com/not-brajesh/CabinSpect" target="_blank" rel="noreferrer"
+                        class="book-cta mono">GITHUB REPO ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- 02: Video Threat Detection / Armedu Internship -->
+        <article class="book-spine">
+            <div class="spine-strip">
+                <span class="new-badge">INTERN</span>
+                <span class="spine-title">VIDEO THREAT AI</span>
+                <span class="spine-year mono">2026</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/front%202.jpeg" alt="Video Threat Detection Armedu Internship"
+                        class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">VIDEO THREAT DETECTION</h2>
+                    <p>Built during my AI-ML Internship at Armedu (Dec 2025 – Feb 2026). Modular surveillance pipeline
+                        combining OpenCV tracking, temporal motion &amp; spatial analysis, and Vision-Language Models
+                        (LLaVA-7B via Ollama, Qwen2.5-VL, Florence-2) for real-time JSON threat alerts.</p>
+                </div>
+                <div class="book-tags mono">
+                    <span>PYTHON</span><span>OPENCV</span><span>LLAVA-7B</span><span>QWEN2.5-VL</span><span>FLORENCE-2</span>
+                </div>
+                <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
+                    class="book-cta mono">VIEW REPO (VIDEO-THREAT-DETECTION) ↗</a>
+            </div>
+        </article>
+
+        <!-- 03: NETRA-AI -->
+        <article class="book-spine">
+            <div class="spine-strip">
+                <span class="new-badge">3RD</span>
+                <span class="spine-title">NETRA-AI 2.0</span>
+                <span class="spine-year mono">2026</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/front.jpeg" alt="NETRA-AI 2.0 Surveillance System" class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">NETRA-AI 2.0</h2>
+                    <p>AI surveillance and behavior-analysis system with object detection, suspicious activity
+                        detection, scene understanding, live dashboard, and natural language query interaction. Secured
+                        3rd Rank at GDG INNOVYUH 2.0 and presented at MGM Nanded GDG HackSpectra 2.0.</p>
+                </div>
+                <div class="book-tags mono">
+                    <span>PYTHON</span><span>COMPUTER VISION</span><span>GDG INNOVYUH 3RD</span><span>LIVE DASHBOARD</span>
+                </div>
+                <a href="https://github.com/not-brajesh/Netra-AI-2.0" target="_blank" rel="noreferrer"
+                    class="book-cta mono">VIEW ON GITHUB ↗</a>
+            </div>
+        </article>
+
+        <!-- 04: PRATIKSHA -->
+        <article class="book-spine">
+            <div class="spine-strip">
+                <span class="new-badge">C++17</span>
+                <span class="spine-title">PRATIKSHA</span>
+                <span class="spine-year mono">2026</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/desktop.jpeg" alt="PRATIKSHA Diagnostic Queue Management"
+                        class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">PRATIKSHA</h2>
+                    <p>High-concurrency C++17 smart diagnostic queue management application with a live browser
+                        dashboard for tracking patient queues, testing-centre activity, and schedule timelines.</p>
+                </div>
+                <div class="book-tags mono">
+                    <span>C++17</span><span>REST APIS</span><span>DOCKER</span><span>RENDER</span>
+                </div>
+                <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
+                    class="book-cta mono">VIEW REPO (PRATIKSHA) ↗</a>
+            </div>
+        </article>
+
+        <!-- 05: Attendance Manager PWA App -->
+        <article class="book-spine">
+            <div class="spine-strip">
+                <span class="mono" style="font-size:0.7rem;">05</span>
+                <span class="spine-title">ATTENDANCE PWA</span>
+                <span class="spine-year mono">2025</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/front%202.jpeg" alt="Attendance Manager PWA App" class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">ATTENDANCE MANAGER PWA</h2>
+                    <p>Offline-first Progressive Web App for tutors to record student attendance, automatically
+                        calculate per-class payments, and export clean Excel records using local on-device storage.</p>
+                </div>
+                <div class="book-tags mono">
+                    <span>PWA</span><span>JAVASCRIPT</span><span>EXCEL EXPORT</span><span>VERCEL</span>
+                </div>
+                <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
+                    class="book-cta mono">VIEW REPO (ATTENDANCE-RECORD) ↗</a>
+            </div>
+        </article>
+
+        <!-- 06: Javitron Racing -->
+        <article class="book-spine">
+            <div class="spine-strip">
+                <span class="new-badge">SUPRA</span>
+                <span class="spine-title">JAVITRON RACING</span>
+                <span class="spine-year mono">2026</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/back.jpeg" alt="Team Javitron Racing SUPRA SAEINDIA 2026"
+                        class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">TEAM JAVITRON RACING</h2>
+                    <p>Represented ADYPU (ICV-20) at SUPRA SAEINDIA Student Formula 2026 (Buddh International Circuit).
+                        Built the official Team Javitron Racing website with 3D-led sections and the offline SUPRA Cost
+                        Report PWA with PDF/Excel export.</p>
+                </div>
+                <div class="book-tags mono">
+                    <span>SAEINDIA</span><span>SUPRA 2026</span><span>COST REPORT PWA</span><span>3D WEB</span>
+                </div>
+                <a href="https://github.com/not-brajesh/Javitron" target="_blank" rel="noreferrer"
+                    class="book-cta mono">VIEW ON GITHUB ↗</a>
+            </div>
+        </article>
+
+        <!-- 07: Weathify -->
+        <article class="book-spine">
+            <div class="spine-strip">
+                <span class="mono" style="font-size:0.7rem;">07</span>
+                <span class="spine-title">WEATHIFY</span>
+                <span class="spine-year mono">2026</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/desktop.jpeg" alt="Weathify Automated WhatsApp Bot" class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">WEATHIFY</h2>
+                    <p>Automated WhatsApp weather workflow in Python integrating external weather APIs, webhook
+                        messaging automation, and scheduled GitHub Actions for real-time daily weather reports.</p>
+                </div>
+                <div class="book-tags mono">
+                    <span>PYTHON</span><span>REST APIS</span><span>WEBHOOKS</span><span>GITHUB ACTIONS</span>
+                </div>
+                <a href="https://github.com/not-brajesh/Weathify" target="_blank" rel="noreferrer"
+                    class="book-cta mono">VIEW ON GITHUB ↗</a>
+            </div>
+        </article>
+
+        <!-- 08: NOTWEB -->
+        <article class="book-spine">
+            <div class="spine-strip">
+                <span class="new-badge">TS</span>
+                <span class="spine-title">NOTWEB</span>
+                <span class="spine-year mono">2026</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/front%202.jpeg" alt="NOTWEB Website Analysis and PWA Platform"
+                        class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">NOTWEB</h2>
+                    <p>Open-source TypeScript platform for website analysis, responsive adaptation, device preview
+                        simulation, and automated Progressive Web App (PWA) generation.</p>
+                </div>
+                <div class="book-tags mono">
+                    <span>TYPESCRIPT</span><span>PWA GENERATOR</span><span>MIT LICENSE</span><span>OPEN SOURCE</span>
+                </div>
+                <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
+                    class="book-cta mono">VIEW REPO (NOTWEB) ↗</a>
+            </div>
+        </article>
+
+        <!-- 09: HTML-Based Exam Portal -->
+        <article class="book-spine">
+            <div class="spine-strip">
+                <span class="mono" style="font-size:0.7rem;">09</span>
+                <span class="spine-title">EXAM PORTAL</span>
+                <span class="spine-year mono">2026</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/front.jpeg" alt="HTML Based Exam Portal" class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">HTML EXAM PORTAL</h2>
+                    <p>Lightweight, zero-dependency browser-based exam and assessment portal built with clean HTML, CSS,
+                        and JavaScript for distraction-free timed tests and instant evaluation.</p>
+                </div>
+                <div class="book-tags mono">
+                    <span>HTML5</span><span>CSS3</span><span>JAVASCRIPT</span><span>ASSESSMENT UI</span>
+                </div>
+                <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
+                    class="book-cta mono">VIEW REPO (EXAM-PORTAL) ↗</a>
+            </div>
+        </article>
+
+        <!-- 10: QR Attendance -->
+        <article class="book-spine">
+            <div class="spine-strip">
+                <span class="mono" style="font-size:0.7rem;">10</span>
+                <span class="spine-title">QR ATTENDANCE</span>
+                <span class="spine-year mono">2026</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/front%202.jpeg" alt="QR Attendance App" class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">QR ATTENDANCE APP</h2>
+                    <p>Fast QR-code-based student attendance logging web application built in JavaScript for instant
+                        check-ins, session tracking, and clean digital attendance records.</p>
+                </div>
+                <div class="book-tags mono">
+                    <span>JAVASCRIPT</span><span>QR SCANNING</span><span>WEB APP</span><span>ATTENDANCE</span>
+                </div>
+                <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer"
+                    class="book-cta mono">VIEW REPO (QR-ATTENDACE-APP) ↗</a>
+            </div>
+        </article>
+
+        <!-- 11: FINc -->
+        <article class="book-spine">
+            <div class="spine-strip">
+                <span class="new-badge">PWA</span>
+                <span class="spine-title">FINC ENGINE</span>
+                <span class="spine-year mono">2026</span>
+            </div>
+            <div class="book-page">
+                <div class="ed-frame book-preview">
+                    <img src="./assets/images/desktop.jpeg" alt="FINc Offline Bank Statement Analyzer"
+                        class="ed-img" />
+                </div>
+                <div>
+                    <h2 class="display">FINC</h2>
+                    <p>Offline-first personal finance and bank-statement analyzer built with JavaScript/TypeScript and
+                        local storage — turns raw statements into instant ₹ cashflow insights with zero cloud uploads.
+                    </p>
+                </div>
+                <div class="book-tags mono">
+                    <span>JAVASCRIPT</span><span>OFFLINE-FIRST</span><span>ANALYTICS</span><span>PRIVACY</span>
+                </div>
+                <a href="https://github.com/not-brajesh/FINc" target="_blank" rel="noreferrer"
+                    class="book-cta mono">VIEW ON GITHUB ↗</a>
+            </div>
+        </article>
+    </main>
+
+    <script src="./main.js?v=1"></script>
+</body>
+
+</html>

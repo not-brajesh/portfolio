@@ -3,395 +3,281 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0B0B0A" />
-    <meta name="color-scheme" content="only light" />
-    <title>Brajesh Kumar — Hardware Lab</title>
-    <meta name="description"
-        content="Brajesh Kumar — AI & Data Science, Computer Vision, Local-First Systems, and Formula Student Hardware Lab." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brajesh Kumar — The Paper Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,700..900&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=UnifrakturMaguntia&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="./style.css?v=5" />
-    <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
+    <link rel="stylesheet" href="./style.css?v=1" />
 </head>
 
 <body>
-    <!-- BEAT 0: Calibration Boot & Split-Curtain Wipe -->
-    <div class="preloader" id="preloader" aria-hidden="true">
-        <div class="curtain curtain-top"></div>
-        <div class="curtain curtain-bottom"></div>
-        <div class="pre-core">
-            <div class="aperture-mark">
-                <span class="ap-ring"></span>
-                <span class="ap-dot"></span>
-            </div>
-            <div class="pre-laser"></div>
-            <p class="pre-label mono">(2026) BRAJESH // HARDWARE LAB</p>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Sticky Masthead -->
+    <header class="masthead">
+        <span class="mast-loc">Pune, IN</span>
+        <a href="./index.html" class="mast-logo masthead-font">The Paper Portfolio</a>
+        <button type="button" class="menu-btn" id="menuOpenBtn" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- 3-Line Full-Screen Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-top">
+            <span class="mono" style="font-size:0.72rem;opacity:0.6;">PUNE, IN</span>
+            <a href="./index.html" class="mast-logo masthead-font">The Paper Portfolio</a>
+            <button type="button" class="menu-close" id="menuCloseBtn" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="menu-links" aria-label="Main navigation">
+            <a href="./index.html" class="menu-link is-current"><span>INDEX</span></a>
+            <a href="./work.html" class="menu-link"><span>WORK</span></a>
+            <a href="./about.html" class="menu-link"><span>ABOUT</span></a>
+        </nav>
+        <div class="menu-foot mono">
+            <span>BRAJESH KUMAR © 2026</span>
+            <span>AI &amp; DATA SCIENCE</span>
         </div>
     </div>
 
-    <!-- 2-Panel Hardware Instrument Workspace -->
-    <div class="workspace" id="workspace">
-
-        <!-- LEFT PANEL (34% — Living Companion Instrument) -->
-        <aside class="panel panel-left" id="leftPanel">
-
-            <!-- State A: Home Live Telemetry & Bezier Clock -->
-            <div class="left-state left-home is-active" id="leftHome">
-                <div class="panel-header mono">
-                    <span>PUNE, INDIA</span>
-                    <span class="status-pill"><i class="sq-dot"></i>AVAILABLE</span>
+    <!-- Top 3-Column Featured Strip -->
+    <section class="work-strip">
+        <div class="strip-grid">
+            <a href="./work.html" class="strip-card">
+                <div class="ed-frame strip-thumb">
+                    <img src="./assets/images/desktop.jpeg" alt="CabinSpect industrial AI inspection" class="ed-img" />
                 </div>
+                <div class="strip-head">
+                    <h3>CABINSPECT</h3>
+                    <span class="new-badge">NEW</span>
+                </div>
+                <p>Industrial AI quality inspection for electrical cabinets combining YOLO/DINO, OpenCV, PaddleOCR, and
+                    engineering PDF schematics.</p>
+            </a>
 
-                <div class="clock-stage">
-                    <canvas id="radialClock" aria-label="Live Pune IST Radial Clock"></canvas>
-                    <div class="clock-readout">
-                        <div class="clock-hm" id="clockHM">00:00</div>
-                        <div class="clock-meta mono" id="clockMeta">IST // 00S</div>
+            <div class="strip-center">
+                <h2 class="display">ALL WORK!</h2>
+                <p>A featured selection — Computer Vision, C++17 systems, open-source PRs, and PWAs.</p>
+                <span class="tip-note mono"><strong>TIP!</strong> Click any project to open archive</span>
+            </div>
+
+            <a href="./work.html" class="strip-card">
+                <div class="ed-frame strip-thumb">
+                    <img src="./assets/images/back.jpeg" alt="Team Javitron Racing at Buddh Circuit" class="ed-img" />
+                </div>
+                <div class="strip-head">
+                    <h3>JAVITRON RACING</h3>
+                    <span class="new-badge">SUPRA</span>
+                </div>
+                <p>SUPRA SAEINDIA Student Formula 2026 (ICV-20) at Buddh International Circuit — official team website
+                    and offline Cost Report PWA.</p>
+            </a>
+        </div>
+    </section>
+
+    <main class="page-shell">
+        <!-- Giant Nameplate -->
+        <section class="nameplate">
+            <h1 class="display">BRAJESH</h1>
+        </section>
+
+        <!-- Asymmetric 2-Column Editorial Bio -->
+        <section class="bio-split">
+            <div class="bio-left">
+                <h2 class="display">AI &amp; SYSTEMS<br />BUILDER!</h2>
+                <div class="ed-frame bio-portrait-tall">
+                    <img src="./assets/images/back.jpeg" alt="Brajesh Kumar at Buddh International Circuit"
+                        class="ed-img" />
+                </div>
+                <p class="bio-text dropcap">
+                    As a B.Tech Artificial Intelligence &amp; Data Science student at Ajeenkya D. Y. Patil University,
+                    Pune, I build AI/ML pipelines, real-time computer vision systems, Vision-Language Model workflows,
+                    C++17 backend applications, and responsive PWAs.
+                </p>
+            </div>
+
+            <div class="bio-right">
+                <div class="ed-frame bio-front-wide">
+                    <img src="./assets/images/front%202.jpeg" alt="Brajesh Kumar portrait" class="ed-img" />
+                </div>
+                <h2 class="display role-headline">
+                    COMPUTER VISION &amp; GENAI<br />
+                    C++17 &amp; FULL-STACK<br />
+                    AI &amp; DATA SCIENCE<br />
+                    BASED IN PUNE, IN.
+                </h2>
+            </div>
+        </section>
+
+        <!-- Giant Stamp Banner -->
+        <section class="stamp-band">
+            <div class="giant-block">
+                <h2 class="display">SYSTEMS</h2>
+            </div>
+            <div class="postage-stamp">
+                <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <circle cx="50" cy="50" r="44" stroke="#B63B12" stroke-width="2" stroke-dasharray="4 4" />
+                    <circle cx="50" cy="50" r="24" fill="#B63B12" />
+                    <path d="M50 8V22M50 78V92M8 50H22M78 50H92M20 20L30 30M70 70L80 80M80 20L70 30M30 70L20 80"
+                        stroke="#1C1C19" stroke-width="2" />
+                </svg>
+                <div class="stamp-meta mono">
+                    NAME: BRAJESH KUMAR<br />
+                    ADYP · PUNE · 2026
+                </div>
+            </div>
+        </section>
+
+        <!-- Showcase + Manifesto -->
+        <section class="showcase-split">
+            <div class="showcase-left">
+                <div class="upcoming-row">
+                    <div class="upcoming-copy">
+                        <h3 class="display">UPCOMING NEXT</h3>
+                        <p>Real-time VLM pipelines, high-concurrency C++17 services, and post-quantum crypto tooling.
+                        </p>
+                        <span class="tip-note mono"><strong>TIP!</strong> Hover images to reveal color</span>
                     </div>
+                    <a href="./work.html" class="strip-card">
+                        <div class="ed-frame strip-thumb">
+                            <img src="./assets/images/front.jpeg" alt="NETRA-AI 2.0 surveillance system"
+                                class="ed-img" />
+                        </div>
+                        <div class="strip-head">
+                            <h3>NETRA-AI 2.0</h3>
+                            <span class="new-badge">3RD</span>
+                        </div>
+                        <p>AI surveillance &amp; behavior-analysis system with live dashboard and natural language
+                            queries — 3rd Rank at GDG INNOVYUH 2.0.</p>
+                    </a>
                 </div>
+                <div class="ed-frame workspace-frame">
+                    <img src="./assets/images/desktop.jpeg" alt="Brajesh working with laptop and phone"
+                        class="ed-img" />
+                </div>
+            </div>
 
-                <div class="left-footer">
-                    <p class="left-tagline">
-                        Building real-world AI systems, vision pipelines, and hardware-grounded software.
+            <div class="manifesto-right">
+                <div>
+                    <h2 class="display">THINK, BUILD<br />DELIVER</h2>
+                    <p class="bio-text dropcap" style="margin-top:1.2rem;">
+                        A strong system is proven under real constraints. Previously an AI-ML Intern at Armedu building
+                        VLM-powered video threat detection with LLaVA-7B, Qwen2.5-VL, and Florence-2.
                     </p>
-                    <div class="instrument-controls mono">
-                        <button type="button" class="ctrl-btn" id="invertBtn" aria-pressed="false"
-                            data-roll="INVERT COLOR">INVERT COLOR</button>
-                        <button type="button" class="ctrl-btn" id="soundBtn" aria-pressed="false"
-                            data-roll="SOUND: OFF">SOUND: OFF</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- State B: High-Contrast Icy-White Engineering Spec Sheet -->
-            <div class="left-state left-spec" id="leftSpec" aria-hidden="true">
-                <div class="spec-top mono">
-                    <span id="specIndex">01 / 04</span>
-                    <button type="button" class="spec-close mono" id="specClose">CLOSE ×</button>
-                </div>
-
-                <div class="spec-main">
-                    <p class="spec-cat mono" id="specCat">COMPUTER VISION</p>
-                    <h2 class="spec-title" id="specTitle">CabinSpect</h2>
-                    <p class="spec-desc" id="specDesc"></p>
-
-                    <div class="spec-grid mono">
-                        <div class="spec-cell">
-                            <span class="cell-k">ROLE</span>
-                            <strong class="cell-v" id="specRole"></strong>
-                        </div>
-                        <div class="spec-cell">
-                            <span class="cell-k">YEAR</span>
-                            <strong class="cell-v" id="specYear"></strong>
-                        </div>
-                        <div class="spec-cell">
-                            <span class="cell-k">STACK</span>
-                            <strong class="cell-v" id="specStack"></strong>
-                        </div>
-                        <div class="spec-cell">
-                            <span class="cell-k">HIGHLIGHT</span>
-                            <strong class="cell-v" id="specHighlight"></strong>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="spec-footer mono">
-                    <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer" class="spec-link"
-                        id="specLink" data-roll="GITHUB ↗">GITHUB ↗</a>
-                    <span class="spec-hint">DRAG 3D STAGE TO INSPECT</span>
-                </div>
-            </div>
-
-            <!-- State C: Editorial Identity Card (ABOUT View) -->
-            <div class="left-state left-about" id="leftAbout" aria-hidden="true">
-                <div class="panel-header mono">
-                    <span>PROFILE // 02</span>
-                    <span>B.TECH AI &amp; DS</span>
-                </div>
-
-                <div class="editorial-mid">
-                    <p class="ed-kicker mono">BRAJESH KUMAR</p>
-                    <h2 class="ed-title">Beyond the code<span class="accent">.</span></h2>
-                    <p class="ed-copy">
-                        Engineering real-world AI systems in Pune. Focused on computer vision, local-first software
-                        architectures, and hands-on Formula Student motorsport engineering.
+                    <p class="bio-text" style="margin-top:1rem;">
+                        From high-concurrency C++17 diagnostic queues (PRATIKSHA) and post-quantum crypto open-source
+                        contributions (pqc-compass) to Formula Student engineering — every build ships cleanly.
                     </p>
                 </div>
 
-                <div class="editorial-links mono">
-                    <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer" class="ctrl-btn"
-                        data-roll="GITHUB ↗">GITHUB ↗</a>
-                    <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" class="ctrl-btn"
-                        data-roll="LINKEDIN ↗">LINKEDIN ↗</a>
-                    <button type="button" class="ctrl-btn" id="aboutCopyMail" data-roll="COPY EMAIL">COPY EMAIL</button>
-                </div>
+                <a href="./work.html" class="oval-btn" aria-label="View all work">
+                    <span class="oval-text">ALL WORK</span>
+                    <span class="oval-arrow">→</span>
+                </a>
             </div>
+        </section>
 
-            <!-- State D: Lab & Experiments Card (LAB View) -->
-            <div class="left-state left-lab" id="leftLab" aria-hidden="true">
-                <div class="panel-header mono">
-                    <span>EXPERIMENTS // 04</span>
-                    <span>ARCHIVE</span>
+        <!-- 4-Column Ruled Stats Band -->
+        <section class="stats-band">
+            <div class="stat-cell">
+                <div class="stat-labels">
+                    <span>GITHUB</span>
+                    <strong>CONTRIBUTIONS</strong>
                 </div>
-
-                <div class="editorial-mid">
-                    <p class="ed-kicker mono">PLAYGROUND &amp; PROTOTYPES</p>
-                    <h2 class="ed-title">Hardware &amp; Lab<span class="accent">.</span></h2>
-                    <p class="ed-copy">
-                        Rapid builds, automation workflows, offline DBMS tools, and hardware-assisted vision prototypes
-                        shipped between semesters and hackathons.
-                    </p>
-                </div>
-
-                <div class="editorial-links mono">
-                    <button type="button" class="ctrl-btn" id="labBackWork" data-roll="← BACK TO 3D">← BACK TO
-                        3D</button>
-                    <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer" class="ctrl-btn"
-                        data-roll="ALL REPOS ↗">ALL REPOS ↗</a>
-                </div>
+                <div class="stat-num">1.3K+</div>
             </div>
-
-        </aside>
-
-        <!-- RIGHT PANEL (66% — Main Interactive Stage) -->
-        <main class="panel panel-right" id="rightPanel">
-
-            <!-- Persistent Minimal Navigation Bar -->
-            <header class="top-nav mono">
-                <nav class="nav-tabs" aria-label="Primary">
-                    <button type="button" class="nav-tab is-active" data-view="work" data-roll="WORK">WORK</button>
-                    <button type="button" class="nav-tab" data-view="about" data-roll="ABOUT">ABOUT</button>
-                    <button type="button" class="nav-tab" data-view="lab" data-roll="LAB">LAB</button>
-                </nav>
-                <a href="mailto:kbrajesh5688@gmail.com" class="nav-mail"
-                    data-roll="KBRAJESH5688@GMAIL.COM ↗">KBRAJESH5688@GMAIL.COM ↗</a>
-            </header>
-
-            <!-- VIEW 1: 3D Hardware Studio Stage + Mechanical Dial-Ruler -->
-            <section class="right-view view-work is-active" id="viewWork">
-                <div class="stage-wrap" id="stageWrap">
-                    <canvas id="webgl"></canvas>
-                    <div class="stage-vignette" aria-hidden="true"></div>
-
-                    <div class="stage-meta mono">
-                        <span id="stageAssetBadge">PBR STUDIO // DRAG 360°</span>
-                        <span id="stageCounter">CH 01 / 04</span>
-                    </div>
-
-                    <!-- Fixed Glassmorphic Mechanical Dial-Ruler -->
-                    <div class="dial-bar" id="dialBar">
-                        <div class="dial-top-row">
-                            <div class="dial-left-info">
-                                <span class="dial-idx mono" id="dialIdx">01</span>
-                                <span class="dial-cat mono" id="dialCat">COMPUTER VISION</span>
-                            </div>
-
-                            <div class="dial-ruler-shell" aria-hidden="true">
-                                <div class="dial-needle"></div>
-                                <div class="dial-ticks" id="dialTicks"></div>
-                            </div>
-
-                            <div class="dial-right-info">
-                                <div class="dial-title-wrap">
-                                    <h1 class="dial-title" id="dialTitle">CabinSpect</h1>
-                                    <span class="dial-year mono" id="dialYear">2026</span>
-                                </div>
-                                <button type="button" class="details-btn mono" id="seeDetailsBtn">
-                                    <span class="sq-mark">■</span>
-                                    <span>SEE DETAILS</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="dial-pills mono" id="dialPills" role="tablist" aria-label="Hardware projects">
-                            <button type="button" class="dial-pill is-active" data-idx="0">01 CABINSPECT</button>
-                            <button type="button" class="dial-pill" data-idx="1">02 NETRA-AI</button>
-                            <button type="button" class="dial-pill" data-idx="2">03 FINC ENGINE</button>
-                            <button type="button" class="dial-pill" data-idx="3">04 JAVITRON RACING</button>
-                        </div>
-                    </div>
+            <div class="stat-cell">
+                <div class="stat-labels">
+                    <span>GITHUB</span>
+                    <strong>REPOSITORIES</strong>
                 </div>
-            </section>
-
-            <!-- VIEW 2: Hairline-Bordered Timeline (ABOUT View) -->
-            <section class="right-view view-about" id="viewAbout" aria-hidden="true">
-                <div class="view-scroll">
-                    <div class="section-intro">
-                        <span class="mono intro-kicker">TRACK RECORD // 2025 — 2029</span>
-                        <h2>Systems built under real constraints<span class="accent">.</span></h2>
-                    </div>
-
-                    <ul class="timeline">
-                        <li class="tl-row">
-                            <span class="tl-date mono">2025 — 2026</span>
-                            <div class="tl-body">
-                                <h3>Armedu — AI-ML Intern</h3>
-                                <p>Built a modular Video Threat Detection System combining LLaVA-7B via local Ollama,
-                                    Python, and OpenCV for real-time automated analysis.</p>
-                            </div>
-                            <span class="tl-tag mono">INTERNSHIP</span>
-                        </li>
-
-                        <li class="tl-row">
-                            <span class="tl-date mono">2026</span>
-                            <div class="tl-body">
-                                <h3>Team Javitron Racing — SUPRA SAEINDIA</h3>
-                                <p>Competed at Buddh International Circuit. Engineered the SUPRA Cost Report App and
-                                    official team web platform alongside Formula Student operations.</p>
-                            </div>
-                            <span class="tl-tag mono">MOTORSPORT</span>
-                        </li>
-
-                        <li class="tl-row">
-                            <span class="tl-date mono">2025 — 2029</span>
-                            <div class="tl-body">
-                                <h3>Ajeenkya D. Y. Patil University, Pune</h3>
-                                <p>B.Tech in Artificial Intelligence &amp; Data Science — maintaining an 8.5 CGPA
-                                    through second semester. Scored 99.10 percentile in JEE Mains April 2025 (up from 81
-                                    in January).</p>
-                            </div>
-                            <span class="tl-tag mono">8.5 CGPA</span>
-                        </li>
-
-                        <li class="tl-row">
-                            <span class="tl-date mono">2025 — 2026</span>
-                            <div class="tl-body">
-                                <h3>3x Hackathon Winner</h3>
-                                <p>Led builds and secured national and campus podium finishes across applied computer
-                                    vision, industrial inspection, and offline-first engineering.</p>
-                            </div>
-                            <span class="tl-tag mono">LEADERSHIP</span>
-                        </li>
-
-                        <li class="tl-row">
-                            <span class="tl-date mono">ACTIVE</span>
-                            <div class="tl-body">
-                                <h3>Technical Communities</h3>
-                                <p>Active member of SAEINDIA, Google Developer Groups (GDG), and the NVIDIA 6G Developer
-                                    Program. Focused on Python, C++, TypeScript, PyTorch, OpenCV, and local-first
-                                    architecture.</p>
-                            </div>
-                            <span class="tl-tag mono">NETWORK</span>
-                        </li>
-                    </ul>
+                <div class="stat-num">22</div>
+            </div>
+            <div class="stat-cell">
+                <div class="stat-labels">
+                    <span>B.TECH AI&amp;DS</span>
+                    <strong>CGPA</strong>
                 </div>
-            </section>
-
-            <!-- VIEW 3: Asymmetric 2-Column Studio Masonry Grid (LAB View) -->
-            <section class="right-view view-lab" id="viewLab" aria-hidden="true">
-                <div class="view-scroll">
-                    <div class="section-intro">
-                        <span class="mono intro-kicker">LAB ARCHIVE // SIDE BUILDS &amp; TOOLS</span>
-                        <h2>Field experiments &amp; utilities<span class="accent">.</span></h2>
-                    </div>
-
-                    <div class="lab-grid">
-                        <!-- 01 Tall Card -->
-                        <article class="lab-card lab-tall">
-                            <div class="lab-visual vis-prathiksha">
-                                <!-- Drop <img src="./assets/media/prathiksha.webp" alt=""> or <video autoplay muted loop playsinline src="./assets/media/prathiksha.mp4"></video> here -->
-                                <div class="vis-mock mono">
-                                    <span class="mock-badge">HARDWARE + CV</span>
-                                    <div class="mock-grid-art">
-                                        <span class="mock-bar"></span>
-                                        <span class="mock-bar"></span>
-                                        <span class="mock-bar"></span>
-                                    </div>
-                                    <span class="mock-foot">REAL-TIME TELEMETRY // 01</span>
-                                </div>
-                            </div>
-                            <div class="lab-info">
-                                <div class="lab-head mono">
-                                    <span>01 // PRATHIKSHA 2.0</span>
-                                    <span>PROTOTYPE</span>
-                                </div>
-                                <p>Applied AI and systems prototype focused on real-time responsiveness, structured
-                                    feedback loops, and minimal-latency local execution.</p>
-                            </div>
-                        </article>
-
-                        <!-- 02 Standard Card -->
-                        <article class="lab-card">
-                            <div class="lab-visual vis-weathify">
-                                <!-- Drop <img src="./assets/media/weathify.webp" alt=""> or <video> here -->
-                                <div class="vis-mock mono">
-                                    <span class="mock-badge">GITHUB ACTIONS</span>
-                                    <div class="mock-wave"></div>
-                                    <span class="mock-foot">WHATSAPP CRON DISPATCH // 02</span>
-                                </div>
-                            </div>
-                            <div class="lab-info">
-                                <div class="lab-head mono">
-                                    <span>02 // WEATHIFY</span>
-                                    <span>AUTOMATION</span>
-                                </div>
-                                <p>Automated WhatsApp city weather notification pipeline orchestrated with Python and
-                                    scheduled GitHub Actions workflows.</p>
-                            </div>
-                        </article>
-
-                        <!-- 03 Standard Card -->
-                        <article class="lab-card">
-                            <div class="lab-visual vis-stayease">
-                                <!-- Drop <img src="./assets/media/stayease.webp" alt=""> or <video> here -->
-                                <div class="vis-mock mono">
-                                    <span class="mock-badge">OFFLINE-FIRST</span>
-                                    <div class="mock-cells"><i></i><i></i><i></i><i></i></div>
-                                    <span class="mock-foot">LOCAL DBMS ENGINE // 03</span>
-                                </div>
-                            </div>
-                            <div class="lab-info">
-                                <div class="lab-head mono">
-                                    <span>03 // STAYEASE</span>
-                                    <span>WEB APP</span>
-                                </div>
-                                <p>Offline-capable accommodation management DBMS web app designed for smooth tablet and
-                                    zero-network operation.</p>
-                            </div>
-                        </article>
-
-                        <!-- 04 Wide Card -->
-                        <article class="lab-card lab-wide">
-                            <div class="lab-visual vis-tutor">
-                                <!-- Drop <img src="./assets/media/tutor-pwa.webp" alt=""> or <video> here -->
-                                <div class="vis-mock mono">
-                                    <span class="mock-badge">LIVE DEPLOYMENT</span>
-                                    <div class="mock-ledger">
-                                        <span>PER-CLASS / HOURLY / MONTHLY ENGINE</span>
-                                        <strong>.XLSX EXPORT READY</strong>
-                                    </div>
-                                    <span class="mock-foot">ATTENDANCE-RECORD-NINE.VERCEL.APP // 04</span>
-                                </div>
-                            </div>
-                            <div class="lab-info">
-                                <div class="lab-head mono">
-                                    <span>04 // TUTOR ATTENDANCE PWA</span>
-                                    <a href="https://attendance-record-nine.vercel.app" target="_blank" rel="noreferrer"
-                                        class="lab-ext">LIVE ↗</a>
-                                </div>
-                                <p>Production tutoring tracker managing student attendance, per-class, per-hour, and
-                                    monthly fee calculations with one-click Excel report exports.</p>
-                            </div>
-                        </article>
-                    </div>
+                <div class="stat-num">8.5</div>
+            </div>
+            <div class="stat-cell">
+                <div class="stat-labels">
+                    <span>GDG INNOVYUH</span>
+                    <strong>NATIONAL RANK</strong>
                 </div>
-            </section>
+                <div class="stat-num">3rd</div>
+            </div>
+        </section>
 
-        </main>
-    </div>
+        <!-- Overlapping Stacked Paper Cards -->
+        <section class="cards-section">
+            <div class="cards-stack">
+                <article class="paper-card">
+                    <blockquote>“Engineered an AI Video Threat Detection System at Armedu using Python, OpenCV, and
+                        VLMs (LLaVA-7B via Ollama, Qwen2.5-VL, Florence-2) with structured real-time JSON alerts.”
+                    </blockquote>
+                    <div class="card-foot">
+                        <strong>ARMEDU INTERN</strong>
+                        <span>Dec 2025 – Feb 2026</span>
+                    </div>
+                </article>
+                <article class="paper-card">
+                    <blockquote>“Built CabinSpect (Project EAGLE-EYE) with YOLO/DINO, OpenCV, and PaddleOCR to verify
+                        electrical cabinet layouts against GA PDF schematics and output PASS/FAIL reports.”</blockquote>
+                    <div class="card-foot">
+                        <strong>CABINSPECT</strong>
+                        <span>CodeApex 3.0 · VIT Pune</span>
+                    </div>
+                </article>
+                <article class="paper-card">
+                    <blockquote>“Shipped PRATIKSHA in C++17 with Docker &amp; Render, and contributed a certificate
+                        expiry warning PR to ForexRobotics/pqc-compass for CycloneDX CBOM scanning.”</blockquote>
+                    <div class="card-foot">
+                        <strong>C++17 &amp; OSS</strong>
+                        <span>Systems &amp; Post-Quantum</span>
+                    </div>
+                </article>
+                <article class="paper-card">
+                    <blockquote>“Represented ADYPU (ICV-20) at SUPRA SAEINDIA 2026, Buddh International Circuit — built
+                        the Team Javitron Racing website and offline SUPRA Cost Report PWA.”</blockquote>
+                    <div class="card-foot">
+                        <strong>JAVITRON RACING</strong>
+                        <span>SUPRA SAEINDIA · 2026</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
 
-    <script type="module" src="./main.js?v=5"></script>
+    <!-- Infinite Email Marquee -->
+    <section class="marquee-band">
+        <div class="marquee-track">
+            <a href="mailto:kbrajesh5688@gmail.com" class="marquee-item">Let's build something impactful <span
+                    class="marquee-pill">EMAIL ME</span></a>
+            <a href="mailto:kbrajesh5688@gmail.com" class="marquee-item">Let's build something impactful <span
+                    class="marquee-pill">EMAIL ME</span></a>
+            <a href="mailto:kbrajesh5688@gmail.com" class="marquee-item">Let's build something impactful <span
+                    class="marquee-pill">EMAIL ME</span></a>
+            <a href="mailto:kbrajesh5688@gmail.com" class="marquee-item">Let's build something impactful <span
+                    class="marquee-pill">EMAIL ME</span></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <span><strong>BRAJESH©</strong> · Pune, India · +91 95765 69747</span>
+        <div class="foot-links">
+            <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer">GITHUB</a>
+            <a href="mailto:kbrajesh5688@gmail.com">EMAIL</a>
+            <a href="./about.html">ABOUT</a>
+            <a href="./work.html">WORK</a>
+        </div>
+    </footer>
+
+    <script src="./main.js?v=1"></script>
 </body>
 
 </html>

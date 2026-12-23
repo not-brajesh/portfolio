@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Brajesh Kumar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,700..900&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=UnifrakturMaguntia&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css?v=1" />
+</head>
+
+<body>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Sticky Masthead -->
+    <header class="masthead">
+        <span class="mast-loc">Pune, IN</span>
+        <a href="./index.html" class="mast-logo masthead-font">The Paper Portfolio</a>
+        <button type="button" class="menu-btn" id="menuOpenBtn" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- 3-Line Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <div class="menu-top">
+            <span class="mono" style="font-size:0.72rem;opacity:0.6;">PUNE, IN</span>
+            <a href="./index.html" class="mast-logo masthead-font">The Paper Portfolio</a>
+            <button type="button" class="menu-close" id="menuCloseBtn" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="menu-links" aria-label="Main navigation">
+            <a href="./index.html" class="menu-link"><span>INDEX</span></a>
+            <a href="./work.html" class="menu-link"><span>WORK</span></a>
+            <a href="./about.html" class="menu-link is-current"><span>ABOUT</span></a>
+        </nav>
+        <div class="menu-foot mono">
+            <span>BRAJESH KUMAR © 2026</span>
+            <span>ABOUT ME</span>
+        </div>
+    </div>
+
+    <!-- FULL-SCREEN INTERACTIVE PORTRAIT (front.jpeg -> real.jpg circle reveal on cursor) -->
+    <section class="reveal-hero" id="revealHero" aria-label="Interactive portrait">
+        <img src="./assets/images/front.jpeg" alt="Brajesh Kumar illustrated portrait" class="reveal-layer" />
+        <img src="./assets/images/real.jpg" alt="Brajesh Kumar real portrait" class="reveal-layer reveal-real"
+            id="revealReal" />
+        <div class="reveal-ring" id="revealRing" aria-hidden="true"></div>
+        <div class="reveal-caption mono">
+            <span class="reveal-badge">MOVE CURSOR TO REVEAL REALITY</span>
+            <span class="reveal-badge">SCROLL DOWN ↓</span>
+        </div>
+    </section>
+
+    <main class="page-shell">
+        <!-- About Lead -->
+        <section class="about-lead">
+            <h1 class="display">ABOUT ME</h1>
+            <p class="lead-statement">
+                ✱ ✱ ✱ B.Tech AI &amp; Data Science student at Ajeenkya D. Y. Patil University, Pune — focused on
+                Computer Vision &amp; GenAI, C++17 systems, and Full-Stack PWAs.
+            </p>
+        </section>
+
+        <!-- Selected Awards, Education & Credentials Accordion -->
+        <section class="awards-split">
+            <div class="awards-left">
+                <div class="ed-frame bio-portrait-tall">
+                    <img src="./assets/images/back.jpeg" alt="Brajesh at Buddh International Circuit" class="ed-img" />
+                </div>
+                <h2 class="display">CREDENTIALS<br />&amp; STACK!</h2>
+            </div>
+
+            <div class="accordion-list">
+                <div class="acc-item is-open">
+                    <button type="button" class="acc-btn">
+                        <span>HACKATHONS</span>
+                        <span class="acc-icon">⌄</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-inner">
+                            <p>Secured 3rd Rank at GDG INNOVYUH 2.0 national hackathon as Team Lead for Team AXE
+                                (NETRA-AI), presented at MGM Nanded GDG HackSpectra 2.0, pitched CabinSpect at CodeApex
+                                3.0 (VIT Pune), and qualified the internal round of Smart India Hackathon 2025 with an
+                                AI train-traffic-control system.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acc-item">
+                    <button type="button" class="acc-btn">
+                        <span>EDUCATION</span>
+                        <span class="acc-icon">⌄</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-inner">
+                            <p>Bachelor of Technology in Artificial Intelligence &amp; Data Science at Ajeenkya D. Y.
+                                Patil University, Pune (Jul 2025 – May 2029). CGPA: 8.5 / 10.0 (till 2nd Semester).
+                                English: Advanced (C1).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acc-item">
+                    <button type="button" class="acc-btn">
+                        <span>CERTIFICATIONS</span>
+                        <span class="acc-icon">⌄</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-inner">
+                            <p>HackerRank Problem Solving (Basic &amp; Intermediate) · AWS Foundations of Prompt
+                                Engineering · AWS Generative AI Learning Plan for Decision Makers (Nov 2025) · upGrad
+                                Basic Python Programming (Nov 2025).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acc-item">
+                    <button type="button" class="acc-btn">
+                        <span>TECH STACK</span>
+                        <span class="acc-icon">⌄</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-inner">
+                            <p><strong>Languages:</strong> Python, C++17, TypeScript, JavaScript, SQL, C, HTML, CSS.<br />
+                                <strong>AI &amp; Vision:</strong> OpenCV, PyTorch, YOLO, DINO, PaddleOCR, Ollama,
+                                LLaVA-7B, Qwen2.5-VL, Florence-2.<br />
+                                <strong>Web &amp; Cloud:</strong> Flask, FastAPI, React, PWAs, REST APIs, Webhooks,
+                                Docker, Render, Vercel, GitHub Actions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience & Volunteering Cards -->
+        <section class="exp-section">
+            <span class="section-kicker mono">EXPERIENCE &amp; VOLUNTEERING</span>
+            <div class="exp-row">
+                <article class="exp-card">
+                    <div>
+                        <span class="new-badge">AVAILABLE</span>
+                        <h3 style="margin-top:0.6rem;">SEEKING AI/ML &amp; SWE INTERNSHIPS</h3>
+                    </div>
+                    <p>Currently seeking AI/ML and Software Development internship opportunities. Let's build something
+                        impactful.</p>
+                    <a href="mailto:kbrajesh5688@gmail.com" class="book-cta mono">EMAIL ME ↗</a>
+                </article>
+
+                <article class="exp-card">
+                    <div>
+                        <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">DEC 2025 — FEB 2026</span>
+                        <h3 style="margin-top:0.4rem;">ARMEDU — AI-ML INTERN</h3>
+                    </div>
+                    <p>Engineered a modular Video Threat Detection System using Python, OpenCV, and VLMs (LLaVA-7B via
+                        Ollama, Qwen2.5-VL, Florence-2) with tracking, spatial analysis, and real-time JSON threat
+                        outputs.</p>
+                </article>
+
+                <article class="exp-card">
+                    <div>
+                        <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">NOV 2025 — PRESENT</span>
+                        <h3 style="margin-top:0.4rem;">TEAM JAVITRON RACING (ICV-20)</h3>
+                    </div>
+                    <p>Web Developer &amp; Active Member for SUPRA SAEINDIA Student Formula 2026 (Buddh International
+                        Circuit). Built the team site, offline Cost Report PWA, and assisted in chassis fabrication.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Numbered 3-Column Milestones Grid -->
+        <section class="milestones-section">
+            <div class="milestones-head">
+                <h2 class="display">MILESTONES</h2>
+                <div class="ed-frame mini-avatar">
+                    <img src="./assets/images/front%202.jpeg" alt="Brajesh portrait" class="ed-img" />
+                </div>
+            </div>
+
+            <div class="milestones-grid">
+                <div class="ms-cell">
+                    <span class="ms-meta mono">INTERNSHIP — 2025–26</span>
+                    <div class="ms-row"><span class="ms-num">1</span><span class="ms-title">Armedu · VLM Threat
+                            Detection</span></div>
+                </div>
+                <div class="ms-cell">
+                    <span class="ms-meta mono">OPEN SOURCE — 2026</span>
+                    <div class="ms-row"><span class="ms-num">2</span><span class="ms-title">ForexRobotics / pqc-compass
+                            PR</span></div>
+                </div>
+                <div class="ms-cell">
+                    <span class="ms-meta mono">MOTORSPORT — 2026</span>
+                    <div class="ms-row"><span class="ms-num">3</span><span class="ms-title">SUPRA SAEINDIA · Buddh
+                            Circuit</span></div>
+                </div>
+                <div class="ms-cell">
+                    <span class="ms-meta mono">GDG NATIONAL — 2026</span>
+                    <div class="ms-row"><span class="ms-num">4</span><span class="ms-title">3rd Rank · INNOVYUH
+                            2.0</span></div>
+                </div>
+                <div class="ms-cell">
+                    <span class="ms-meta mono">C++17 / DOCKER — 2026</span>
+                    <div class="ms-row"><span class="ms-num">5</span><span class="ms-title">PRATIKSHA Diagnostic
+                            Queue</span></div>
+                </div>
+                <div class="ms-cell">
+                    <span class="ms-meta mono">VIT PUNE — 2026</span>
+                    <div class="ms-row"><span class="ms-num">6</span><span class="ms-title">CabinSpect · CodeApex
+                            3.0</span></div>
+                </div>
+                <div class="ms-cell">
+                    <span class="ms-meta mono">TYPESCRIPT — 2025–26</span>
+                    <div class="ms-row"><span class="ms-num">7</span><span class="ms-title">NOTWEB · PWA Analysis
+                            Platform</span></div>
+                </div>
+                <div class="ms-cell">
+                    <span class="ms-meta mono">AWS &amp; HACKERRANK — 2025</span>
+                    <div class="ms-row"><span class="ms-num">8</span><span class="ms-title">GenAI &amp; Problem Solving
+                            Certs</span></div>
+                </div>
+                <div class="ms-cell">
+                    <span class="ms-meta mono">GITHUB — 2025–26</span>
+                    <div class="ms-row"><span class="ms-num">9</span><span class="ms-title">1,388 Contributions · 22
+                            Repos</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Infinite Email Marquee -->
+    <section class="marquee-band">
+        <div class="marquee-track">
+            <a href="mailto:kbrajesh5688@gmail.com" class="marquee-item">Let's build something impactful <span
+                    class="marquee-pill">EMAIL ME</span></a>
+            <a href="mailto:kbrajesh5688@gmail.com" class="marquee-item">Let's build something impactful <span
+                    class="marquee-pill">EMAIL ME</span></a>
+            <a href="mailto:kbrajesh5688@gmail.com" class="marquee-item">Let's build something impactful <span
+                    class="marquee-pill">EMAIL ME</span></a>
+            <a href="mailto:kbrajesh5688@gmail.com" class="marquee-item">Let's build something impactful <span
+                    class="marquee-pill">EMAIL ME</span></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <span><strong>BRAJESH©</strong> · Pune, India · +91 95765 69747</span>
+        <div class="foot-links">
+            <a href="https://github.com/not-brajesh" target="_blank" rel="noreferrer">GITHUB</a>
+            <a href="mailto:kbrajesh5688@gmail.com">EMAIL</a>
+            <a href="./index.html">INDEX</a>
+            <a href="./work.html">WORK</a>
+        </div>
+    </footer>
+
+    <script src="./main.js?v=1"></script>
+</body>
+
+</html>
